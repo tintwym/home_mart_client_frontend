@@ -171,17 +171,17 @@ export default function CartPage() {
                         })}
                     </ul>
 
-                    <div className="sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-10 rounded-2xl border border-primary/20 bg-card/95 p-5 shadow-lg backdrop-blur-md lg:static lg:shadow-xs">
+                    <div className="sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-10 rounded-2xl border border-border/80 bg-card p-5 shadow-[0_12px_32px_-8px_oklch(0.28_0.03_240_/_0.16)] lg:static lg:shadow-xs">
                         <div className="flex items-center justify-between gap-4">
                             <span className="text-sm font-medium text-muted-foreground">
                                 Estimated total
                             </span>
-                            <span className="text-xl font-semibold tabular-nums">
+                            <span className="font-display text-xl font-semibold tabular-nums text-primary">
                                 <CurrencyFormatter amount={total} />
                             </span>
                         </div>
                         <Button
-                            className="mt-4 w-full shadow-sm"
+                            className="mt-4 w-full bg-[var(--color-gold)] text-primary shadow-sm hover:bg-[var(--color-gold)]/90"
                             size="lg"
                             disabled={checkingOut}
                             onClick={() => {

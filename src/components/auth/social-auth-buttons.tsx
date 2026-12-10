@@ -30,6 +30,18 @@ function GoogleIcon({ className }: { className?: string }) {
     );
 }
 
+function FacebookIcon({ className }: { className?: string }) {
+    return (
+        <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="12" fill="#1877F2" />
+            <path
+                fill="#fff"
+                d="M13.5 20.5v-7.1h2.4l.36-2.8h-2.76V9.0c0-.81.22-1.36 1.39-1.36H16.4V5.14C16.1 5.1 15.1 5 13.96 5c-2.38 0-4.01 1.45-4.01 4.12v2.3H7.5v2.8h2.45v7.28h3.55z"
+            />
+        </svg>
+    );
+}
+
 function AppleIcon({ className }: { className?: string }) {
     return (
         <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -38,14 +50,23 @@ function AppleIcon({ className }: { className?: string }) {
     );
 }
 
+const PROVIDER_LABEL: Record<SocialProvider, string> = {
+    google: 'Google',
+    facebook: 'Facebook',
+    apple: 'Apple',
+};
+
 type SocialAuthButtonsProps = {
     disabled?: boolean;
     onError?: (message: string) => void;
+    /** Compact circular row (matches iOS auth). Default: full-width labeled buttons. */
+    variant?: 'buttons' | 'icons';
 };
 
 export function SocialAuthButtons({
     disabled = false,
     onError,
+    variant = 'buttons',
 }: SocialAuthButtonsProps) {
     const { available, busyProvider, isBusy, error, signInWithProvider } =
         useSocialAuth();
@@ -65,10 +86,46 @@ export function SocialAuthButtons({
             onError?.(
                 err instanceof Error
                     ? err.message
-                    : `${provider === 'google' ? 'Google' : 'Apple'} sign-in failed`,
+                    : `${PROVIDER_LABEL[provider]} sign-in failed`,
             );
         }
     };
+
+    if (variant === 'icons') {
+        return (
+            <div className="flex flex-col items-center gap-2">
+                <p className="text-xs font-medium tracking-wide text-muted-foreground">
+                    Join with social
+                </p>
+                <div className="flex items-center justify-center gap-4">
+                    <IconSocialButton
+                        label="Continue with Google"
+                        loading={busyProvider === 'google'}
+                        disabled={disabled || isBusy}
+                        onClick={() => void handleClick('google')}
+                    >
+                        <GoogleIcon className="size-5" />
+                    </IconSocialButton>
+                    <IconSocialButton
+                        label="Continue with Facebook"
+                        loading={busyProvider === 'facebook'}
+                        disabled={disabled || isBusy}
+                        onClick={() => void handleClick('facebook')}
+                    >
+                        <FacebookIcon className="size-7" />
+                    </IconSocialButton>
+                    <IconSocialButton
+                        label="Continue with Apple"
+                        loading={busyProvider === 'apple'}
+                        disabled={disabled || isBusy}
+                        onClick={() => void handleClick('apple')}
+                    >
+                        <AppleIcon className="size-[18px]" />
+                    </IconSocialButton>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="grid gap-2.5">
@@ -80,6 +137,14 @@ export function SocialAuthButtons({
                 onClick={() => void handleClick('google')}
             />
             <SocialButton
+                label="Continue with Facebook"
+                icon={<FacebookIcon className="size-5" />}
+                loading={busyProvider === 'facebook'}
+                disabled={disabled || isBusy}
+                onClick={() => void handleClick('facebook')}
+                className="border-[#1877F2]/30 bg-[#1877F2]/5 text-foreground hover:bg-[#1877F2]/10"
+            />
+            <SocialButton
                 label="Continue with Apple"
                 icon={<AppleIcon className="size-5" />}
                 loading={busyProvider === 'apple'}
@@ -89,6 +154,35 @@ export function SocialAuthButtons({
                 className="border border-black bg-black text-white shadow-sm hover:border-neutral-800 hover:bg-neutral-800 hover:text-white dark:border-white dark:bg-white dark:text-black dark:hover:border-neutral-200 dark:hover:bg-neutral-100 dark:hover:text-black"
             />
         </div>
+    );
+}
+
+function IconSocialButton({
+    label,
+    children,
+    loading,
+    disabled,
+    onClick,
+}: {
+    label: string;
+    children: React.ReactNode;
+    loading?: boolean;
+    disabled?: boolean;
+    onClick: () => void;
+}) {
+    return (
+        <button
+            type="button"
+            aria-label={label}
+            disabled={disabled || loading}
+            onClick={onClick}
+            className={cn(
+                'flex size-11 items-center justify-center rounded-full border border-border/80 bg-background shadow-sm transition-colors',
+                'hover:bg-muted disabled:pointer-events-none disabled:opacity-50',
+            )}
+        >
+            {loading ? <Loader2 className="size-5 animate-spin" /> : children}
+        </button>
     );
 }
 

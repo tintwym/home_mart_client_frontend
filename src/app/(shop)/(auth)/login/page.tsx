@@ -80,10 +80,6 @@ function LoginPageInner() {
                 </>
             }
         >
-            <SocialAuthButtons disabled={formDisabled} onError={setError} />
-
-            {socialAvailable ? <AuthDivider /> : null}
-
             <form
                 className="space-y-4"
                 noValidate
@@ -172,6 +168,17 @@ function LoginPageInner() {
                     {busy ? 'Signing in…' : 'Sign in with email'}
                 </Button>
             </form>
+
+            {socialAvailable ? (
+                <>
+                    <AuthDivider label="or" />
+                    <SocialAuthButtons
+                        variant="icons"
+                        disabled={formDisabled}
+                        onError={setError}
+                    />
+                </>
+            ) : null}
 
             {passkeySupported ? (
                 <Button

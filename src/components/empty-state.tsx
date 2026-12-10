@@ -109,7 +109,7 @@ export function EmptyState({
                 </motion.div>
             </div>
 
-            <h3 className="text-lg font-semibold tracking-tight text-foreground">
+            <h3 className="font-display text-lg font-semibold tracking-tight text-primary">
                 {title}
             </h3>
             <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -121,13 +121,17 @@ export function EmptyState({
                     <Button
                         size="lg"
                         onClick={onActionClick}
-                        className="group rounded-xl shadow-sm"
+                        className="group rounded-xl bg-[var(--color-gold)] text-primary shadow-sm hover:bg-[var(--color-gold)]/90"
                     >
                         <span>{actionLabel}</span>
                         <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-0.5" />
                     </Button>
                 ) : (
-                    <Button asChild size="lg" className="group rounded-xl shadow-sm">
+                    <Button
+                        asChild
+                        size="lg"
+                        className="group rounded-xl bg-[var(--color-gold)] text-primary shadow-sm hover:bg-[var(--color-gold)]/90"
+                    >
                         <Link href={actionHref}>
                             <span>{actionLabel}</span>
                             <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-0.5" />

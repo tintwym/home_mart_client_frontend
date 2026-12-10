@@ -47,19 +47,21 @@ export default function SettingsPage() {
 
     return (
         <div className="mx-auto max-w-lg">
-            <div className="mb-8 flex items-center gap-4 rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/8 via-card to-secondary/10 p-5 shadow-xs">
+            <div className="mb-8 flex items-center gap-4 rounded-2xl border border-border/70 bg-secondary/40 p-5">
                 <Avatar className="size-14 shrink-0 rounded-2xl">
                     <AvatarImage
                         src={user.avatar ?? undefined}
                         alt={user.name}
                         className="rounded-2xl"
                     />
-                    <AvatarFallback className="rounded-2xl bg-primary text-lg font-bold text-primary-foreground shadow-sm">
+                    <AvatarFallback className="rounded-2xl bg-primary text-lg font-bold text-primary-foreground">
                         {getInitials(user.name)}
                     </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                    <p className="truncate text-lg font-semibold">{user.name}</p>
+                    <p className="font-display truncate text-lg font-semibold text-primary">
+                        {user.name}
+                    </p>
                     <p className="truncate text-sm text-muted-foreground">
                         {user.email}
                     </p>

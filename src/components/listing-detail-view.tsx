@@ -244,7 +244,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
             <BackLink href="/" label="Back to home" />
 
             <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
-                <div className="relative aspect-square overflow-hidden rounded-2xl border border-border/70 bg-muted/40 shadow-xs">
+                <div className="shop-hero-bleed relative aspect-[4/5] overflow-hidden bg-muted/40 sm:aspect-square sm:rounded-2xl lg:mx-0 lg:!m-0">
                     {image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -263,7 +263,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                         </span>
                     ) : null}
                     {listing.is_trending ? (
-                        <span className="absolute top-3 right-3 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground">
+                        <span className="absolute top-3 right-3 rounded-lg bg-[var(--color-gold)] px-2.5 py-1 text-xs font-semibold text-primary">
                             {t('listing.trending')}
                         </span>
                     ) : null}
@@ -383,6 +383,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                         ) : (
                             <>
                                 <Button
+                                    className="bg-[var(--color-gold)] text-primary hover:bg-[var(--color-gold)]/90"
                                     disabled={busy}
                                     onClick={() => void addToCart()}
                                 >
@@ -500,7 +501,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                 <div className="fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 border-t border-border/60 bg-card/95 px-3 py-2.5 backdrop-blur-md lg:hidden">
                     <div className="mx-auto flex w-full max-w-none gap-2 px-1 sm:px-2">
                         <Button
-                            className="flex-1"
+                            className="flex-1 bg-[var(--color-gold)] text-primary hover:bg-[var(--color-gold)]/90"
                             disabled={busy}
                             onClick={() => void addToCart()}
                         >

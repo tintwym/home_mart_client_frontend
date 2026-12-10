@@ -28,8 +28,7 @@ export function AuthPanel({
     return (
         <div
             className={cn(
-                'relative max-h-[min(90dvh,680px)] overflow-y-auto rounded-2xl border border-primary/15 bg-card/95 p-5 shadow-2xl backdrop-blur-xl supports-[backdrop-filter]:bg-card/85 sm:p-6',
-                'ring-1 ring-white/40 dark:ring-white/10',
+                'relative max-h-[min(90dvh,680px)] overflow-y-auto rounded-2xl border border-border/80 bg-card p-5 shadow-[0_24px_48px_-12px_oklch(0.28_0.03_240_/_0.18)] sm:p-6',
                 className,
             )}
         >
@@ -37,7 +36,7 @@ export function AuthPanel({
                 <button
                     type="button"
                     onClick={close}
-                    className="absolute top-3.5 right-3.5 z-20 flex size-8 items-center justify-center rounded-full bg-background/60 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+                    className="absolute top-3.5 right-3.5 z-20 flex size-8 items-center justify-center rounded-full bg-muted/80 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     aria-label="Close"
                 >
                     <X className="size-4" />
@@ -45,17 +44,17 @@ export function AuthPanel({
             ) : null}
 
             <div className="flex flex-col items-center text-center">
-                <div className="flex size-12 items-center justify-center overflow-hidden rounded-xl bg-primary/10 ring-1 ring-primary/20">
-                    <AppLogoIcon className="size-9" />
+                <div className="flex size-14 items-center justify-center overflow-hidden rounded-xl bg-secondary/70 p-1.5 ring-1 ring-primary/12">
+                    <AppLogoIcon className="size-11 object-contain" />
                 </div>
             </div>
 
             <div className="mt-4 text-center">
-                <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
+                <h1 className="font-display text-xl font-semibold tracking-tight text-primary sm:text-2xl">
                     {title}
                 </h1>
                 {description ? (
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="mt-1.5 text-sm text-muted-foreground">
                         {description}
                     </p>
                 ) : null}

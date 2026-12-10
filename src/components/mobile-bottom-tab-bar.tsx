@@ -116,16 +116,15 @@ export function MobileBottomTabBar() {
                 <div
                     className={cn(
                         'relative overflow-hidden rounded-[1.75rem]',
-                        'border border-border/50 bg-background/75 shadow-[0_8px_32px_-4px_oklch(0.66_0.115_175_/_0.18),0_4px_16px_-6px_oklch(0_0_0_/_0.08)]',
+                        'border border-border/70 bg-card/90 shadow-[0_8px_28px_-6px_oklch(0.28_0.03_240_/_0.14),0_4px_12px_-6px_oklch(0_0_0_/_0.06)]',
                         'backdrop-blur-xl backdrop-saturate-150',
-                        'dark:border-white/10 dark:bg-background/65',
-                        'dark:shadow-[0_8px_32px_-4px_oklch(0.76_0.11_175_/_0.22),0_4px_16px_-6px_oklch(0_0_0_/_0.35)]',
+                        'dark:border-white/10 dark:bg-background/70',
+                        'dark:shadow-[0_8px_28px_-6px_oklch(0_0_0_/_0.4)]',
                     )}
                 >
-                    {/* Subtle top shimmer */}
                     <div
                         aria-hidden
-                        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent"
+                        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-gold)]/40 to-transparent"
                     />
 
                     <div className="grid h-[4.25rem] grid-cols-5 items-end px-1 pb-1.5 pt-2">
@@ -189,8 +188,8 @@ function SellFab({
                 <motion.span
                     className={cn(
                         'relative flex size-[3.15rem] items-center justify-center rounded-full',
-                        'bg-gradient-to-br from-primary via-primary to-[oklch(0.58_0.12_175)]',
-                        'text-primary-foreground shadow-[0_6px_20px_-4px_oklch(0.66_0.115_175_/_0.55)]',
+                        'bg-[var(--color-gold)] text-primary',
+                        'shadow-[0_6px_18px_-4px_oklch(0.55_0.1_80_/_0.45)]',
                         'ring-[3px] ring-background',
                     )}
                     animate={

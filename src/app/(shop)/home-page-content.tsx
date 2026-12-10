@@ -115,11 +115,11 @@ export function HomePageContent() {
                     />
                     <div
                         aria-hidden
-                        className="absolute inset-0 bg-gradient-to-r from-[oklch(0.22_0.04_175_/_0.88)] via-[oklch(0.24_0.035_175_/_0.72)] to-[oklch(0.28_0.03_175_/_0.35)]"
+                        className="absolute inset-0 bg-gradient-to-r from-[oklch(0.28_0.04_240_/_0.9)] via-[oklch(0.3_0.035_240_/_0.7)] to-[oklch(0.32_0.03_240_/_0.28)]"
                     />
                     <div
                         aria-hidden
-                        className="absolute inset-0 bg-gradient-to-t from-[oklch(0.18_0.03_175_/_0.55)] via-transparent to-transparent"
+                        className="absolute inset-0 bg-gradient-to-t from-[oklch(0.22_0.03_240_/_0.55)] via-transparent to-transparent"
                     />
 
                     <div className="relative flex min-h-[min(72vw,24rem)] w-full flex-col justify-end px-4 py-10 sm:min-h-[26rem] sm:px-6 sm:py-14 lg:min-h-[28rem] lg:px-8 xl:px-10">
@@ -143,7 +143,7 @@ export function HomePageContent() {
                                 <Button
                                     asChild
                                     size="lg"
-                                    className="w-full bg-white text-[oklch(0.28_0.04_175)] shadow-md hover:bg-white/95 sm:w-auto"
+                                    className="w-full bg-[var(--color-gold)] text-primary shadow-md hover:bg-[var(--color-gold)]/90 sm:w-auto"
                                 >
                                     <Link href="#listings">
                                         Browse listings
@@ -223,7 +223,7 @@ export function HomePageContent() {
                             key={title}
                             className="flex min-w-0 flex-1 items-start gap-2.5"
                         >
-                            <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                            <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-[var(--color-gold)]">
                                 <Icon className="size-4" aria-hidden />
                             </span>
                             <div className="min-w-0">

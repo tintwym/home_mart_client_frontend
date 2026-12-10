@@ -48,17 +48,17 @@ function ShopHeaderInner() {
     const appName = shared.name || 'Home Mart';
 
     return (
-        <header className="sticky top-0 z-40 border-b border-border/50 bg-[var(--header-tint)] shadow-[0_1px_0_0_oklch(0.66_0.115_175_/_0.06)] backdrop-blur-xl">
+        <header className="sticky top-0 z-40 border-b border-border/60 bg-[var(--header-tint)] shadow-[0_1px_0_0_oklch(0.32_0.04_240_/_0.06)] backdrop-blur-xl">
             <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
                 <div className="flex h-12 items-center gap-2 sm:h-14 lg:h-16">
                     <Link
                         href="/"
-                        className="flex min-w-0 shrink-0 items-center gap-2 text-foreground"
+                        className="flex min-w-0 shrink-0 items-center gap-2.5 text-foreground"
                     >
-                        <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary/10 ring-1 ring-primary/15 sm:size-9">
-                            <AppLogoIcon className="size-full" />
+                        <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-secondary/80 ring-1 ring-primary/10 sm:size-9">
+                            <AppLogoIcon className="size-full object-contain" />
                         </span>
-                        <span className="font-display truncate text-base font-semibold tracking-tight sm:text-lg">
+                        <span className="font-display truncate text-base font-semibold tracking-tight text-primary sm:text-lg">
                             {appName}
                         </span>
                     </Link>

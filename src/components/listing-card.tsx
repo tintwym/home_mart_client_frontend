@@ -165,8 +165,8 @@ export function ListingCard({ listing }: ListingCardProps) {
     };
 
     return (
-        <article className="group/card relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md">
-            <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-muted/50">
+        <article className="group/card relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl bg-transparent transition-transform duration-300 hover:-translate-y-0.5">
+            <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-xl bg-muted/40">
                 <Link href={`/listings/${listing.id}`} className="block size-full">
                     {showImage ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -191,7 +191,7 @@ export function ListingCard({ listing }: ListingCardProps) {
                                 Sold
                             </span>
                         ) : isTrending ? (
-                            <span className="rounded-md bg-chart-1 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white uppercase shadow-sm">
+                            <span className="rounded-md bg-[var(--color-gold)] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-primary uppercase shadow-sm">
                                 {t('listing.trending')}
                             </span>
                         ) : isNewArrival ? (
@@ -290,7 +290,7 @@ export function ListingCard({ listing }: ListingCardProps) {
                 ) : null}
             </div>
 
-            <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-3 sm:p-3.5">
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5 px-0.5 pt-3 pb-1">
                 <div className="flex h-4 items-center justify-between gap-2 text-[11px] leading-none text-muted-foreground">
                     <span className="min-w-0 truncate font-medium">
                         {listing.category?.name ?? 'General'}
@@ -304,7 +304,6 @@ export function ListingCard({ listing }: ListingCardProps) {
                     href={`/listings/${listing.id}`}
                     className="block min-w-0 transition-colors group-hover/card:text-primary"
                 >
-                    {/* Fixed 2-line slot so price/seller rows align across the grid */}
                     <h3 className="line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-semibold text-foreground">
                         {listing.title}
                     </h3>
@@ -312,7 +311,7 @@ export function ListingCard({ listing }: ListingCardProps) {
 
                 <div className="mt-auto flex items-end justify-between gap-2 pt-1">
                     <div className="flex min-w-0 flex-col gap-0.5">
-                        <p className="text-base leading-none font-bold tracking-tight text-foreground">
+                        <p className="text-base leading-none font-bold tracking-tight text-primary">
                             <CurrencyFormatter
                                 amount={listing.price}
                                 sellerRegion={listing.user?.region}
@@ -365,9 +364,9 @@ export function ListingCard({ listing }: ListingCardProps) {
 
 export function ListingCardSkeleton() {
     return (
-        <div className="flex h-full min-w-0 animate-pulse flex-col overflow-hidden rounded-2xl border border-border/50 bg-card shadow-xs">
-            <div className="aspect-square w-full shrink-0 bg-muted/60" />
-            <div className="flex flex-1 flex-col gap-1.5 p-3.5">
+        <div className="flex h-full min-w-0 animate-pulse flex-col overflow-hidden rounded-xl bg-transparent">
+            <div className="aspect-square w-full shrink-0 rounded-xl bg-muted/60" />
+            <div className="flex flex-1 flex-col gap-1.5 px-0.5 pt-3 pb-1">
                 <div className="h-4 w-1/2 rounded bg-muted" />
                 <div className="min-h-[2.5rem] space-y-1.5">
                     <div className="h-3.5 w-full rounded bg-muted" />

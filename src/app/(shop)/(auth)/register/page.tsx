@@ -65,12 +65,6 @@ export default function RegisterPage() {
                 </>
             }
         >
-            <SocialAuthButtons disabled={formDisabled} onError={setError} />
-
-            {socialAvailable ? (
-                <AuthDivider label="or register with email" />
-            ) : null}
-
             <form
                 className="space-y-4"
                 noValidate
@@ -169,6 +163,17 @@ export default function RegisterPage() {
                     privacy policy.
                 </p>
             </form>
+
+            {socialAvailable ? (
+                <>
+                    <AuthDivider label="or" />
+                    <SocialAuthButtons
+                        variant="icons"
+                        disabled={formDisabled}
+                        onError={setError}
+                    />
+                </>
+            ) : null}
         </AuthPanel>
     );
 }
