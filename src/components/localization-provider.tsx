@@ -6,6 +6,7 @@ import type { SharedCurrency, SharedData } from '@/types';
 import { useTranslations } from '@/hooks/use-translations';
 import { useCurrency } from '@/hooks/use-currency';
 import {
+    markShopPrefsManual,
     saveShopCurrency,
     saveShopLocale,
     saveShopRegion,
@@ -62,6 +63,7 @@ export function LocalizationProvider({
     }, [locale]);
 
     const setLocale = (code: string) => {
+        markShopPrefsManual();
         saveShopLocale(code);
         void refresh({ locale: code });
     };
@@ -71,6 +73,7 @@ export function LocalizationProvider({
         const region = code.toUpperCase();
         const locale = localeHint || localeForRegion(region);
         const currency = currencyForRegion(region);
+        markShopPrefsManual();
         saveShopRegion(region);
         saveShopLocale(locale);
         saveShopCurrency(currency);

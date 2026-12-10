@@ -125,8 +125,9 @@ export function BootstrapProvider({ children }: { children: ReactNode }) {
             setLoading(true);
             setError(null);
             try {
-                // First visit: GPS/IP detect before bootstrap so VN→vi+VND applies.
-                if (!params?.region && !readShopPrefs().region) {
+                // Allow Location → live region (unless user manually picked).
+                // Always re-detect when not manual so MM default can become VN.
+                if (!params?.region) {
                     await maybeAutoDetectShopRegion();
                 }
                 const prefs = readShopPrefs();
@@ -136,8 +137,10 @@ export function BootstrapProvider({ children }: { children: ReactNode }) {
                     locale: params?.locale ?? prefs.locale,
                 });
                 setData(boot);
-                // Keep local prefs aligned with what the server resolved.
-                if (boot.region) {
+                // Keep local prefs aligned with bootstrap — but never clobber a
+                // manual picker choice, and prefer GPS-detected prefs already saved.
+                const prefsAfterDetect = readShopPrefs();
+                if (boot.region && !prefsAfterDetect.region) {
                     saveShopRegion(boot.region);
                     if (boot.locale) saveShopLocale(boot.locale);
                     const currencyCode =
