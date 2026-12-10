@@ -7,12 +7,13 @@
  */
 export const Config = {
     firebase: {
-        apiKey: 'AIzaSyDTsElv1hReVoozmEuagmdrfQ4NaDq2BLg',
-        authDomain: 'device-streaming-d800dc83.firebaseapp.com',
-        projectId: 'device-streaming-d800dc83',
-        storageBucket: 'device-streaming-d800dc83.firebasestorage.app',
-        messagingSenderId: '222807773776',
-        appId: '1:222807773776:web:dd0cc0ff20142921cbb755',
+        apiKey: 'AIzaSyBI3bbmZUHsVUTJw_5xTmGXGpANpcoqSTg',
+        authDomain: 'home-mart-db099.firebaseapp.com',
+        projectId: 'home-mart-db099',
+        storageBucket: 'home-mart-db099.firebasestorage.app',
+        messagingSenderId: '775173774491',
+        appId: '1:775173774491:web:2f341b5baa7582625a7a3e',
+        measurementId: 'G-KQGY1S6XMC',
     },
 } as const;
 

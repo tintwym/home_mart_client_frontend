@@ -31,6 +31,8 @@ import { BackLink, PageError, PageLoading } from '@/components/page-kit';
 import { ShopErrorScreen } from '@/components/shop-error-screen';
 import { ShopTrustStrip } from '@/components/shop-trust-strip';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { useToast } from '@/components/ui/toast';
 import { CurrencyFormatter } from '@/components/currency-formatter';
 import { useTranslations } from '@/hooks/use-translations';
@@ -70,6 +72,9 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
     const [httpKind, setHttpKind] = useState<ShopErrorKind | null>(null);
     const [busy, setBusy] = useState(false);
     const [favorited, setFavorited] = useState(false);
+    const [reviewRating, setReviewRating] = useState(5);
+    const [reviewComment, setReviewComment] = useState('');
+    const [reviewBusy, setReviewBusy] = useState(false);
 
     const load = useCallback(async () => {
         setLoading(true);
@@ -232,7 +237,38 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
         }
     };
 
+    const submitReview = async () => {
+        if (!requireUser() || isOwner) return;
+        setReviewBusy(true);
+        try {
+            await apiFetch(`/api/listings/${listing.id}/reviews`, {
+                method: 'POST',
+                body: {
+                    rating: reviewRating,
+                    comment: reviewComment.trim() || null,
+                },
+            });
+            toast({
+                title: t('listing.review_submitted'),
+                description: t('listing.review_submitted_body'),
+                variant: 'success',
+            });
+            setReviewComment('');
+            await load();
+        } catch (e) {
+            toast({
+                title: 'Could not submit review',
+                description:
+                    e instanceof Error ? e.message : 'Please try again.',
+                variant: 'destructive',
+            });
+        } finally {
+            setReviewBusy(false);
+        }
+    };
+
     const sellerInitial = (seller?.name?.trim() || '?').charAt(0).toUpperCase();
+    const myReview = listing.reviews?.find((r) => r.user?.id === user?.id);
 
     return (
         <motion.div
@@ -446,39 +482,100 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                 </div>
             </div>
 
-            {(listing.reviews?.length ?? 0) > 0 ? (
-                <section className="mt-12">
+            <section className="mt-12 space-y-6">
+                <div>
                     <h2 className="font-display text-lg font-semibold">
                         {t('listing.reviews_for')} {listing.title}
                     </h2>
-                    <ul className="mt-4 space-y-4">
-                        {listing.reviews?.map((review) => (
-                            <li
-                                key={review.id}
-                                className="rounded-2xl border border-border/70 bg-card p-4 shadow-xs"
-                            >
-                                <div className="flex items-center justify-between gap-2">
-                                    <p className="text-sm font-medium">
-                                        {review.user?.name ||
-                                            t('listing.anonymous')}
-                                    </p>
-                                    {review.rating != null ? (
-                                        <span className="inline-flex items-center gap-1 text-sm text-amber-600">
-                                            <Star className="size-3.5 fill-current" />
-                                            {review.rating}/5
-                                        </span>
+                    {(listing.reviews?.length ?? 0) > 0 ? (
+                        <ul className="mt-4 space-y-4">
+                            {listing.reviews?.map((review) => (
+                                <li
+                                    key={review.id}
+                                    className="rounded-2xl border border-border/70 bg-card p-4 shadow-xs"
+                                >
+                                    <div className="flex items-center justify-between gap-2">
+                                        <p className="text-sm font-medium">
+                                            {review.user?.name ||
+                                                t('listing.anonymous')}
+                                        </p>
+                                        {review.rating != null ? (
+                                            <span className="inline-flex items-center gap-1 text-sm text-amber-600">
+                                                <Star className="size-3.5 fill-current" />
+                                                {review.rating}/5
+                                            </span>
+                                        ) : null}
+                                    </div>
+                                    {review.comment ? (
+                                        <p className="mt-2 text-sm text-muted-foreground">
+                                            {review.comment}
+                                        </p>
                                     ) : null}
-                                </div>
-                                {review.comment ? (
-                                    <p className="mt-2 text-sm text-muted-foreground">
-                                        {review.comment}
-                                    </p>
-                                ) : null}
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            ) : null}
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className="mt-3 text-sm text-muted-foreground">
+                            {t('listing.no_reviews_yet')}
+                        </p>
+                    )}
+                </div>
+
+                {user && !isOwner ? (
+                    <form
+                        className="rounded-2xl border border-border/70 bg-card p-4 shadow-xs space-y-3"
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            void submitReview();
+                        }}
+                    >
+                        <h3 className="text-sm font-semibold">
+                            {myReview
+                                ? t('listing.update_your_review')
+                                : t('listing.write_a_review')}
+                        </h3>
+                        <div className="space-y-2">
+                            <Label htmlFor="review-rating">
+                                {t('listing.rating')}
+                            </Label>
+                            <select
+                                id="review-rating"
+                                className="border-input bg-background flex h-10 w-full max-w-[8rem] rounded-md border px-3 text-sm"
+                                value={reviewRating}
+                                onChange={(e) =>
+                                    setReviewRating(Number(e.target.value))
+                                }
+                            >
+                                {[1, 2, 3, 4, 5].map((n) => (
+                                    <option key={n} value={n}>
+                                        {n}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="review-comment">
+                                {t('listing.comment_optional')}
+                            </Label>
+                            <Input
+                                id="review-comment"
+                                value={reviewComment}
+                                onChange={(e) =>
+                                    setReviewComment(e.target.value)
+                                }
+                                placeholder={t('listing.review_placeholder')}
+                            />
+                        </div>
+                        <Button type="submit" disabled={reviewBusy}>
+                            {reviewBusy
+                                ? '…'
+                                : myReview
+                                  ? t('listing.update_review')
+                                  : t('listing.submit_review')}
+                        </Button>
+                    </form>
+                ) : null}
+            </section>
 
             {related.length > 0 ? (
                 <section className="mt-12">

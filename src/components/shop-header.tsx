@@ -84,7 +84,9 @@ function ShopHeaderInner() {
                             >
                                 <Link href="/listings/create">
                                     <Plus className="mr-1.5 h-4 w-4" />
-                                    Sell
+                                    {t('nav.sell') === 'nav.sell'
+                                        ? 'Sell'
+                                        : t('nav.sell')}
                                 </Link>
                             </Button>
                             <Button variant="ghost" size="icon" asChild>
@@ -193,7 +195,9 @@ function ShopHeaderInner() {
                             >
                                 <Link href={loginHref('/')}>
                                     <LogIn className="mr-1.5 h-4 w-4" />
-                                    Log in
+                                    {t('nav.log_in') === 'nav.log_in'
+                                        ? 'Log in'
+                                        : t('nav.log_in')}
                                 </Link>
                             </Button>
                         ) : null}

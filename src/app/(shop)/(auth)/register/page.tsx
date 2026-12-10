@@ -8,6 +8,7 @@ import { AuthDivider, AuthPanel } from '@/components/auth/auth-panel';
 import { SocialAuthButtons } from '@/components/auth/social-auth-buttons';
 import { ValidatedField } from '@/components/validated-field';
 import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import { isFirebaseConfigured } from '@/lib/firebase';
 import { useFieldValidation } from '@/hooks/use-field-validation';
 import {
@@ -16,12 +17,16 @@ import {
     validatePassword,
     validatePasswordConfirmation,
 } from '@/lib/form-validation';
+import { cn } from '@/lib/utils';
 
 export default function RegisterPage() {
     const { register } = useAuth();
     const router = useRouter();
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
+    const [sellerType, setSellerType] = useState<'individual' | 'business'>(
+        'individual',
+    );
 
     const {
         values,
@@ -82,6 +87,7 @@ export default function RegisterPage() {
                             email: values.email.trim(),
                             password: values.password,
                             password_confirmation: values.passwordConfirmation,
+                            seller_type: sellerType,
                         });
                         router.push('/');
                     } catch (err) {
@@ -118,6 +124,50 @@ export default function RegisterPage() {
                     error={errors.email}
                     disabled={formDisabled}
                 />
+                <div className="space-y-2">
+                    <Label>Seller type</Label>
+                    <div className="grid grid-cols-2 gap-2">
+                        {(
+                            [
+                                {
+                                    value: 'individual' as const,
+                                    label: 'Individual',
+                                    hint: 'Personal selling',
+                                },
+                                {
+                                    value: 'business' as const,
+                                    label: 'Business',
+                                    hint: 'Store / company',
+                                },
+                            ] as const
+                        ).map((option) => {
+                            const selected = sellerType === option.value;
+                            return (
+                                <button
+                                    key={option.value}
+                                    type="button"
+                                    disabled={formDisabled}
+                                    onClick={() => setSellerType(option.value)}
+                                    className={cn(
+                                        'rounded-xl border px-3 py-3 text-left transition-colors',
+                                        selected
+                                            ? 'border-primary bg-primary/5 shadow-xs'
+                                            : 'border-border/80 bg-card hover:bg-muted/40',
+                                        formDisabled &&
+                                            'cursor-not-allowed opacity-60',
+                                    )}
+                                >
+                                    <span className="block text-sm font-semibold">
+                                        {option.label}
+                                    </span>
+                                    <span className="mt-0.5 block text-xs text-muted-foreground">
+                                        {option.hint}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
                 <ValidatedField
                     id="password"
                     label="Password"

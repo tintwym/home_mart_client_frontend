@@ -41,7 +41,7 @@ function orderTitle(o: Order): string {
 }
 
 function canMarkComplete(status?: string) {
-    return status === 'paid' || status === 'arranged';
+    return status === 'paid' || status === 'arranged' || status === 'buyer_paid';
 }
 
 function statusTone(status?: string) {
@@ -50,6 +50,7 @@ function statusTone(status?: string) {
         case 'completed':
             return 'bg-primary/10 text-primary';
         case 'arranged':
+        case 'buyer_paid':
         case 'pending':
             return 'bg-secondary/30 text-secondary-foreground';
         case 'cancelled':
@@ -97,18 +98,18 @@ export default function OrdersSettingsPage() {
             <BackLink href="/settings" label="Settings" />
             <PageHeader
                 as="h1"
-                title="Orders"
-                description="Track purchases and completed sales"
+                title="Purchases"
+                description="Track orders you bought"
             />
             {loading || authLoading ? (
-                <PageLoading label="Loading orders…" />
+                <PageLoading label="Loading purchases…" />
             ) : error ? (
                 <PageError message={error} onRetry={() => void load()} />
             ) : orders.length === 0 ? (
                 <EmptyState
                     type="generic"
-                    title="No orders yet"
-                    description="When you buy or sell something, your orders will show up here."
+                    title="No purchases yet"
+                    description="When you buy something, your orders will show up here."
                     actionLabel="Browse listings"
                     actionHref="/"
                 />
@@ -144,30 +145,60 @@ export default function OrdersSettingsPage() {
                                     {o.status || 'unknown'}
                                 </span>
                             </div>
-                            {canMarkComplete(o.status) ? (
-                                <Button
-                                    size="sm"
-                                    className="mt-3"
-                                    variant="outline"
-                                    onClick={async () => {
-                                        try {
-                                            await apiFetch(
-                                                `/api/orders/${o.id}/complete`,
-                                                { method: 'POST', body: {} },
-                                            );
-                                            await load();
-                                        } catch (e) {
-                                            alert(
-                                                e instanceof Error
-                                                    ? e.message
-                                                    : 'Failed',
-                                            );
-                                        }
-                                    }}
-                                >
-                                    Mark complete
-                                </Button>
-                            ) : null}
+                            <div className="mt-3 flex flex-wrap gap-2">
+                                {o.status === 'arranged' ? (
+                                    <Button
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={async () => {
+                                            try {
+                                                await apiFetch(
+                                                    `/api/orders/${o.id}/buyer-paid`,
+                                                    {
+                                                        method: 'POST',
+                                                        body: {},
+                                                    },
+                                                );
+                                                await load();
+                                            } catch (e) {
+                                                alert(
+                                                    e instanceof Error
+                                                        ? e.message
+                                                        : 'Failed',
+                                                );
+                                            }
+                                        }}
+                                    >
+                                        I&apos;ve paid
+                                    </Button>
+                                ) : null}
+                                {canMarkComplete(o.status) ? (
+                                    <Button
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={async () => {
+                                            try {
+                                                await apiFetch(
+                                                    `/api/orders/${o.id}/complete`,
+                                                    {
+                                                        method: 'POST',
+                                                        body: {},
+                                                    },
+                                                );
+                                                await load();
+                                            } catch (e) {
+                                                alert(
+                                                    e instanceof Error
+                                                        ? e.message
+                                                        : 'Failed',
+                                                );
+                                            }
+                                        }}
+                                    >
+                                        Mark complete
+                                    </Button>
+                                ) : null}
+                            </div>
                         </li>
                     ))}
                 </ul>

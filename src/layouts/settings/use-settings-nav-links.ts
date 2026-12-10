@@ -1,6 +1,13 @@
 import type { AppHref } from '@/types/href';
 import type { LucideIcon } from 'lucide-react';
-import { CreditCard, Key, Package, Shield, User } from 'lucide-react';
+import {
+    CreditCard,
+    Key,
+    Package,
+    Shield,
+    Store,
+    User,
+} from 'lucide-react';
 import { paths } from '@/lib/paths';
 import { useTranslations } from '@/hooks/use-translations';
 
@@ -9,6 +16,10 @@ export type SettingsNavLink = {
     href: AppHref;
     icon: LucideIcon;
 };
+
+function labelOr(translated: string, key: string, fallback: string) {
+    return translated === key ? fallback : translated;
+}
 
 export function useSettingsNavLinks(): SettingsNavLink[] {
     const { t } = useTranslations();
@@ -35,9 +46,14 @@ export function useSettingsNavLinks(): SettingsNavLink[] {
             icon: Shield,
         },
         {
-            title: t('settings.orders'),
+            title: labelOr(t('settings.orders'), 'settings.orders', 'Purchases'),
             href: paths.settings.orders,
             icon: Package,
+        },
+        {
+            title: labelOr(t('settings.sales'), 'settings.sales', 'Sales'),
+            href: paths.settings.sales,
+            icon: Store,
         },
     ];
 }

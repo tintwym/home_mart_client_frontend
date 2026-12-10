@@ -11,6 +11,7 @@ export const paths = {
         payment: '/settings/payment',
         twoFactor: '/settings/two-factor',
         orders: '/settings/orders',
+        sales: '/settings/sales',
     },
 } as const;
 

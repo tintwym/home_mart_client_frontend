@@ -391,6 +391,10 @@ export async function getOrders(): Promise<unknown> {
     return apiFetch('/api/orders');
 }
 
+export async function getSoldOrders(): Promise<unknown> {
+    return apiFetch('/api/orders/sold');
+}
+
 export async function getUserProfile(id: string): Promise<unknown> {
     return apiFetch(`/api/users/${id}`);
 }

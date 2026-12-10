@@ -19,13 +19,16 @@ export default function ProfileSettingsPage() {
     const [error, setError] = useState<string | null>(null);
     const [hydrated, setHydrated] = useState(false);
 
+    const isBusiness = user?.seller_type === 'business';
+
     const { values, errors, setValue, blurField, validateAll, setValues } =
         useFieldValidation(
-            { name: '', phone: '', address: '' },
+            { name: '', phone: '', address: '', storeName: '' },
             {
                 name: (value) => validateName(value),
                 phone: (value) => validatePhone(value),
                 address: () => undefined,
+                storeName: () => undefined,
             },
         );
 
@@ -36,6 +39,7 @@ export default function ProfileSettingsPage() {
                 name: user.name || '',
                 phone: (user.phone as string) || '',
                 address: (user.address as string) || '',
+                storeName: (user.store_name as string) || '',
             });
             setHydrated(true);
         }
@@ -64,6 +68,11 @@ export default function ProfileSettingsPage() {
                                 name: values.name.trim(),
                                 phone: values.phone.trim(),
                                 address: values.address.trim(),
+                                ...(isBusiness
+                                    ? {
+                                          store_name: values.storeName.trim(),
+                                      }
+                                    : {}),
                             },
                         });
                         await refresh();
@@ -94,6 +103,19 @@ export default function ProfileSettingsPage() {
                     onChange={() => undefined}
                     disabled
                 />
+                {isBusiness ? (
+                    <ValidatedField
+                        id="store_name"
+                        label="Store name"
+                        autoComplete="organization"
+                        placeholder="Your store or business name"
+                        value={values.storeName}
+                        onChange={(value) => setValue('storeName', value)}
+                        onBlur={() => blurField('storeName')}
+                        error={errors.storeName}
+                        disabled={saving}
+                    />
+                ) : null}
                 <ValidatedField
                     id="phone"
                     label="Phone"
