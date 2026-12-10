@@ -62,7 +62,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
     const { user } = useAuth();
     const { refresh } = useBootstrap();
     const { auth } = useSharedProps();
-    const { t } = useTranslations();
+    const { t, categoryName } = useTranslations();
     const { toast } = useToast();
     const reduceMotion = useReducedMotion();
     const [listing, setListing] = useState<ListingDetail | null>(null);
@@ -316,7 +316,10 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                             href={`/categories/${listing.category.slug}`}
                             className="text-sm font-medium text-primary hover:underline"
                         >
-                            {listing.category.name}
+                            {categoryName({
+                                name: listing.category.name,
+                                slug: listing.category.slug ?? '',
+                            })}
                         </Link>
                     ) : null}
 

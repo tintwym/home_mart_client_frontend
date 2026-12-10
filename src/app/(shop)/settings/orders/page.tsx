@@ -14,6 +14,7 @@ import {
 import { EmptyState } from '@/components/empty-state';
 import { Button } from '@/components/ui/button';
 import { CurrencyFormatter } from '@/components/currency-formatter';
+import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
 
 type OrderItem = {
@@ -29,19 +30,8 @@ type Order = {
     items?: OrderItem[];
 };
 
-function orderTitle(o: Order): string {
-    const fromItems = o.items
-        ?.map((i) => i.listing?.title)
-        .filter(Boolean) as string[] | undefined;
-    if (fromItems && fromItems.length > 0) {
-        if (fromItems.length === 1) return fromItems[0]!;
-        return `${fromItems[0]} +${fromItems.length - 1} more`;
-    }
-    return o.listing?.title || `Order ${o.id.slice(0, 8)}…`;
-}
-
 function canMarkComplete(status?: string) {
-    return status === 'paid' || status === 'arranged' || status === 'buyer_paid';
+    return status === 'paid';
 }
 
 function statusTone(status?: string) {
@@ -61,11 +51,44 @@ function statusTone(status?: string) {
 }
 
 export default function OrdersSettingsPage() {
+    const { t } = useTranslations();
     const { user, loading: authLoading } = useAuth();
     const router = useRouter();
     const [orders, setOrders] = useState<Order[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+
+    const orderTitle = (o: Order): string => {
+        const fromItems = o.items
+            ?.map((i) => i.listing?.title)
+            .filter(Boolean) as string[] | undefined;
+        if (fromItems && fromItems.length > 0) {
+            if (fromItems.length === 1) return fromItems[0]!;
+            return `${fromItems[0]} ${t('orders.more_items', { count: fromItems.length - 1 })}`;
+        }
+        return o.listing?.title || `${t('orders.order_id')}${o.id.slice(0, 8)}…`;
+    };
+
+    const statusLabel = (status?: string) => {
+        switch (status) {
+            case 'paid':
+                return t('orders.status_paid');
+            case 'completed':
+                return t('orders.status_completed');
+            case 'arranged':
+                return t('orders.status_arranged');
+            case 'buyer_paid':
+                return t('orders.status_buyer_paid');
+            case 'reserved':
+                return t('orders.status_reserved');
+            case 'pending':
+                return t('orders.status_pending');
+            case 'cancelled':
+                return t('orders.status_cancelled');
+            default:
+                return status || t('common.unknown');
+        }
+    };
 
     const load = async () => {
         setLoading(true);
@@ -79,7 +102,9 @@ export default function OrdersSettingsPage() {
                   []);
             setOrders(rows as Order[]);
         } catch (e) {
-            setError(e instanceof Error ? e.message : 'Failed to load orders');
+            setError(
+                e instanceof Error ? e.message : t('orders.load_failed'),
+            );
         } finally {
             setLoading(false);
         }
@@ -95,22 +120,22 @@ export default function OrdersSettingsPage() {
 
     return (
         <div className="mx-auto max-w-lg">
-            <BackLink href="/settings" label="Settings" />
+            <BackLink href="/settings" label={t('settings.title')} />
             <PageHeader
                 as="h1"
-                title="Purchases"
-                description="Track orders you bought"
+                title={t('orders.purchases_title')}
+                description={t('orders.purchases_description')}
             />
             {loading || authLoading ? (
-                <PageLoading label="Loading purchases…" />
+                <PageLoading label={t('orders.loading_purchases')} />
             ) : error ? (
                 <PageError message={error} onRetry={() => void load()} />
             ) : orders.length === 0 ? (
                 <EmptyState
                     type="generic"
-                    title="No purchases yet"
-                    description="When you buy something, your orders will show up here."
-                    actionLabel="Browse listings"
+                    title={t('orders.no_purchases')}
+                    description={t('orders.no_purchases_description')}
+                    actionLabel={t('orders.browse_listings')}
                     actionHref="/"
                 />
             ) : (
@@ -132,17 +157,19 @@ export default function OrdersSettingsPage() {
                                     ) : null}
                                     {o.created_at ? (
                                         <p className="mt-1 text-xs text-muted-foreground">
-                                            {new Date(o.created_at).toLocaleString()}
+                                            {new Date(
+                                                o.created_at,
+                                            ).toLocaleString()}
                                         </p>
                                     ) : null}
                                 </div>
                                 <span
                                     className={cn(
-                                        'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize',
+                                        'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold',
                                         statusTone(o.status),
                                     )}
                                 >
-                                    {o.status || 'unknown'}
+                                    {statusLabel(o.status)}
                                 </span>
                             </div>
                             <div className="mt-3 flex flex-wrap gap-2">
@@ -164,12 +191,12 @@ export default function OrdersSettingsPage() {
                                                 alert(
                                                     e instanceof Error
                                                         ? e.message
-                                                        : 'Failed',
+                                                        : t('orders.action_failed'),
                                                 );
                                             }
                                         }}
                                     >
-                                        I&apos;ve paid
+                                        {t('orders.ive_paid')}
                                     </Button>
                                 ) : null}
                                 {canMarkComplete(o.status) ? (
@@ -190,12 +217,12 @@ export default function OrdersSettingsPage() {
                                                 alert(
                                                     e instanceof Error
                                                         ? e.message
-                                                        : 'Failed',
+                                                        : t('orders.action_failed'),
                                                 );
                                             }
                                         }}
                                     >
-                                        Mark complete
+                                        {t('orders.mark_complete')}
                                     </Button>
                                 ) : null}
                             </div>

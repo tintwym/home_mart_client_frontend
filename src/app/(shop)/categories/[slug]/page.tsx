@@ -7,10 +7,12 @@ import { useSharedProps } from '@/lib/bootstrap';
 import { ListingCard, type ListingCardListing } from '@/components/listing-card';
 import { EmptyState } from '@/components/empty-state';
 import { BackLink, PageError, PageHeader, PageLoading } from '@/components/page-kit';
+import { useTranslations } from '@/hooks/use-translations';
 
 export default function CategoryPage() {
     const { slug } = useParams<{ slug: string }>();
     const shared = useSharedProps();
+    const { categoryName, t } = useTranslations();
     const [listings, setListings] = useState<ListingCardListing[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -41,8 +43,12 @@ export default function CategoryPage() {
         <div>
             <BackLink href="/" label="Home" />
             <PageHeader
-                title={category?.name || slug}
-                description="Listings in this category"
+                title={
+                    category
+                        ? categoryName(category)
+                        : slug
+                }
+                description={t('home.browse_categories')}
             />
             {loading ? (
                 <PageLoading />

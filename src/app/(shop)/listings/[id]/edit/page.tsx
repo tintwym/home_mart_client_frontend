@@ -23,14 +23,17 @@ import {
     validatePrice,
     validateRequired,
 } from '@/lib/form-validation';
+import { useTranslations } from '@/hooks/use-translations';
 
 type Category = {
     id: string;
     name: string;
-    subcategories?: { id: string; name: string }[];
+    slug?: string;
+    subcategories?: { id: string; name: string; slug?: string }[];
 };
 
 export default function EditListingPage() {
+    const { categoryName } = useTranslations();
     const { id } = useParams<{ id: string }>();
     const { user, loading: authLoading } = useAuth();
     const router = useRouter();
@@ -235,7 +238,10 @@ export default function EditListingPage() {
                             >
                                 {categories.map((c) => (
                                     <option key={c.id} value={c.id}>
-                                        {c.name}
+                                        {categoryName({
+                                            name: c.name,
+                                            slug: c.slug ?? '',
+                                        })}
                                     </option>
                                 ))}
                             </select>
@@ -257,7 +263,10 @@ export default function EditListingPage() {
                                 >
                                     {subcategories.map((s) => (
                                         <option key={s.id} value={s.id}>
-                                            {s.name}
+                                            {categoryName({
+                                                name: s.name,
+                                                slug: s.slug ?? '',
+                                            })}
                                         </option>
                                     ))}
                                 </select>

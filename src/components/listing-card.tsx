@@ -92,7 +92,7 @@ type ListingCardProps = {
 export function ListingCard({ listing }: ListingCardProps) {
     const { auth } = useSharedProps();
     const { refresh } = useBootstrap();
-    const { t } = useTranslations();
+    const { t, categoryName } = useTranslations();
     const { toast } = useToast();
     const canEdit = auth?.user && listing.user_id === auth.user.id;
     const isTrending =
@@ -188,7 +188,7 @@ export function ListingCard({ listing }: ListingCardProps) {
                     <div>
                         {isOutOfStock ? (
                             <span className="rounded-md bg-foreground/75 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-background uppercase backdrop-blur-sm">
-                                Sold
+                                {t('listing.sold')}
                             </span>
                         ) : isTrending ? (
                             <span className="rounded-md bg-[var(--color-gold)] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-primary uppercase shadow-sm">
@@ -196,7 +196,7 @@ export function ListingCard({ listing }: ListingCardProps) {
                             </span>
                         ) : isNewArrival ? (
                             <span className="rounded-md bg-primary/90 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-primary-foreground uppercase shadow-sm">
-                                New
+                                {t('listing.new')}
                             </span>
                         ) : null}
                     </div>
@@ -293,7 +293,9 @@ export function ListingCard({ listing }: ListingCardProps) {
             <div className="flex min-w-0 flex-1 flex-col gap-1.5 px-0.5 pt-3 pb-1">
                 <div className="flex h-4 items-center justify-between gap-2 text-[11px] leading-none text-muted-foreground">
                     <span className="min-w-0 truncate font-medium">
-                        {listing.category?.name ?? 'General'}
+                        {listing.category
+                            ? categoryName(listing.category)
+                            : t('listing.category_general')}
                     </span>
                     <span className="shrink-0 tabular-nums">
                         {formatRelativeTime(listing.created_at, t)}

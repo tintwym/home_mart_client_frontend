@@ -17,6 +17,7 @@ import {
     validatePrice,
     validateRequired,
 } from '@/lib/form-validation';
+import { useTranslations } from '@/hooks/use-translations';
 
 type Category = {
     id: string;
@@ -26,6 +27,7 @@ type Category = {
 };
 
 export default function CreateListingPage() {
+    const { categoryName } = useTranslations();
     const { user, loading: authLoading } = useAuth();
     const router = useRouter();
     const [categories, setCategories] = useState<Category[]>([]);
@@ -183,7 +185,10 @@ export default function CreateListingPage() {
                             >
                                 {categories.map((c) => (
                                     <option key={c.id} value={c.id}>
-                                        {c.name}
+                                        {categoryName({
+                                            name: c.name,
+                                            slug: c.slug ?? '',
+                                        })}
                                     </option>
                                 ))}
                             </select>
@@ -205,7 +210,10 @@ export default function CreateListingPage() {
                                 >
                                     {subcategories.map((s) => (
                                         <option key={s.id} value={s.id}>
-                                            {s.name}
+                                            {categoryName({
+                                                name: s.name,
+                                                slug: s.slug ?? '',
+                                            })}
                                         </option>
                                     ))}
                                 </select>

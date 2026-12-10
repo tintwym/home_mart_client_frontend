@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { useBootstrap } from '@/lib/bootstrap';
 import { BackLink, PageHeader, PageLoading } from '@/components/page-kit';
 import { Button } from '@/components/ui/button';
+import { useTranslations } from '@/hooks/use-translations';
 
 export default function C2CCheckoutPage() {
     return (
@@ -17,6 +18,7 @@ export default function C2CCheckoutPage() {
 }
 
 function C2CCheckoutInner() {
+    const { t } = useTranslations();
     const { user, loading: authLoading } = useAuth();
     const { refresh } = useBootstrap();
     const router = useRouter();
@@ -40,10 +42,10 @@ function C2CCheckoutInner() {
     if (!orderId) {
         return (
             <div className="mx-auto max-w-md">
-                <BackLink href="/cart" label="Cart" />
-                <PageHeader title="Cash / meetup checkout" />
+                <BackLink href="/cart" label={t('cart.title')} />
+                <PageHeader title={t('checkout.c2c_title')} />
                 <p className="text-sm text-destructive">
-                    Missing order. Start checkout from your cart.
+                    {t('checkout.missing_order')}
                 </p>
             </div>
         );
@@ -53,15 +55,13 @@ function C2CCheckoutInner() {
 
     return (
         <div className="mx-auto max-w-md">
-            <BackLink href="/cart" label="Cart" />
+            <BackLink href="/cart" label={t('cart.title')} />
             <PageHeader
-                title="Cash / meetup checkout"
-                description="Arrange a customer-to-customer handoff for your order."
+                title={t('checkout.c2c_title')}
+                description={t('checkout.c2c_page_description')}
             />
             {done ? (
-                <p className="text-sm text-primary">
-                    Meetup arranged. Check your orders for details.
-                </p>
+                <p className="text-sm text-primary">{t('checkout.c2c_done')}</p>
             ) : (
                 <div className="space-y-3">
                     {error ? (
@@ -81,14 +81,16 @@ function C2CCheckoutInner() {
                                 setError(
                                     e instanceof Error
                                         ? e.message
-                                        : 'Checkout failed',
+                                        : t('checkout.failed'),
                                 );
                             } finally {
                                 setBusy(false);
                             }
                         }}
                     >
-                        {busy ? 'Arranging…' : 'Confirm meetup checkout'}
+                        {busy
+                            ? t('checkout.arranging')
+                            : t('checkout.c2c_confirm')}
                     </Button>
                 </div>
             )}

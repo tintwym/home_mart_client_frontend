@@ -46,7 +46,11 @@ export function useSettingsNavLinks(): SettingsNavLink[] {
             icon: Shield,
         },
         {
-            title: labelOr(t('settings.orders'), 'settings.orders', 'Purchases'),
+            title: labelOr(
+                t('settings.purchases'),
+                'settings.purchases',
+                'Purchases',
+            ),
             href: paths.settings.orders,
             icon: Package,
         },

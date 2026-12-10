@@ -61,7 +61,7 @@ function ListingGrid({
 
 export function HomePageContent() {
     const shared = useSharedProps();
-    const { t } = useTranslations();
+    const { t, categoryName } = useTranslations();
     const searchParams = useSearchParams();
     const searchQuery = searchParams.get('q')?.trim() ?? '';
     const [listings, setListings] = useState<ListingCardListing[]>([]);
@@ -220,7 +220,7 @@ export function HomePageContent() {
                                 href={`/categories/${cat.slug}`}
                                 className="shop-pill"
                             >
-                                {cat.name}
+                                {categoryName(cat)}
                             </Link>
                         ))}
                     </div>

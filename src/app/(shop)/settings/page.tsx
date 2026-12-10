@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { loginHref } from '@/lib/auth-redirect';
 import { LogoutConfirmDialog } from '@/components/logout-confirm-dialog';
 import { PageHeader, PageLoading } from '@/components/page-kit';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useInitials } from '@/hooks/use-initials';
+import { useTranslations } from '@/hooks/use-translations';
 import {
     User,
     Lock,
@@ -20,32 +21,91 @@ import {
     Sparkles,
     Smartphone,
     LogOut,
+    type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const links = [
-    { href: '/settings/profile', label: 'Profile', icon: User, desc: 'Name, avatar, region' },
-    { href: '/settings/password', label: 'Password', icon: Lock, desc: 'Update sign-in password' },
-    { href: '/settings/payment', label: 'Payment methods', icon: CreditCard, desc: 'Cards and local wallets' },
-    { href: '/settings/orders', label: 'Purchases', icon: Package, desc: 'Orders you bought' },
-    { href: '/settings/sales', label: 'Sales', icon: Store, desc: 'Orders from your listings' },
-    { href: '/settings/two-factor', label: 'Two-factor auth', icon: Shield, desc: 'Extra account security' },
-    { href: '/upgrades', label: 'Seller upgrades', icon: Sparkles, desc: 'Listing slots and boosts' },
-    { href: '/download', label: 'Get the app', icon: Smartphone, desc: 'iOS and Android download' },
+type SettingsLink = {
+    href: string;
+    labelKey: string;
+    descKey: string;
+    icon: LucideIcon;
+};
+
+const LINK_DEFS: SettingsLink[] = [
+    {
+        href: '/settings/profile',
+        labelKey: 'settings.profile',
+        descKey: 'settings.profile_desc',
+        icon: User,
+    },
+    {
+        href: '/settings/password',
+        labelKey: 'settings.password',
+        descKey: 'settings.password_desc',
+        icon: Lock,
+    },
+    {
+        href: '/settings/payment',
+        labelKey: 'settings.payment_methods',
+        descKey: 'settings.payment_methods_desc',
+        icon: CreditCard,
+    },
+    {
+        href: '/settings/orders',
+        labelKey: 'settings.purchases',
+        descKey: 'settings.purchases_desc',
+        icon: Package,
+    },
+    {
+        href: '/settings/sales',
+        labelKey: 'settings.sales',
+        descKey: 'settings.sales_desc',
+        icon: Store,
+    },
+    {
+        href: '/settings/two-factor',
+        labelKey: 'settings.two_factor',
+        descKey: 'settings.two_factor_desc',
+        icon: Shield,
+    },
+    {
+        href: '/upgrades',
+        labelKey: 'settings.upgrades',
+        descKey: 'settings.upgrades_desc',
+        icon: Sparkles,
+    },
+    {
+        href: '/download',
+        labelKey: 'settings.get_app',
+        descKey: 'settings.get_app_desc',
+        icon: Smartphone,
+    },
 ];
 
 export default function SettingsPage() {
+    const { t } = useTranslations();
     const { user, loading } = useAuth();
     const router = useRouter();
     const getInitials = useInitials();
     const [logoutOpen, setLogoutOpen] = useState(false);
 
+    const links = useMemo(
+        () =>
+            LINK_DEFS.map((link) => ({
+                ...link,
+                label: t(link.labelKey),
+                desc: t(link.descKey),
+            })),
+        [t],
+    );
+
     useEffect(() => {
         if (!loading && !user) router.replace(loginHref('/settings'));
     }, [loading, user, router]);
 
-    if (loading) return <PageLoading label="Loading settings…" />;
-    if (!user) return <PageLoading label="Redirecting…" />;
+    if (loading) return <PageLoading label={t('common.loading')} />;
+    if (!user) return <PageLoading label={t('common.loading')} />;
 
     return (
         <div className="mx-auto max-w-lg">
@@ -70,7 +130,7 @@ export default function SettingsPage() {
                 </div>
             </div>
 
-            <PageHeader as="h2" title="Settings" />
+            <PageHeader as="h2" title={t('settings.title')} />
 
             <ul className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs">
                 {links.map(({ href, label, icon: Icon, desc }, index) => (
@@ -104,7 +164,7 @@ export default function SettingsPage() {
                 data-test="settings-logout-button"
             >
                 <LogOut className="size-4" />
-                Log out
+                {t('settings.logout')}
             </button>
 
             <LogoutConfirmDialog

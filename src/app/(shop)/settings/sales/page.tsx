@@ -14,6 +14,7 @@ import {
 import { EmptyState } from '@/components/empty-state';
 import { Button } from '@/components/ui/button';
 import { CurrencyFormatter } from '@/components/currency-formatter';
+import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
 
 type OrderItem = {
@@ -29,17 +30,6 @@ type Order = {
     items?: OrderItem[];
 };
 
-function orderTitle(o: Order): string {
-    const fromItems = o.items
-        ?.map((i) => i.listing?.title)
-        .filter(Boolean) as string[] | undefined;
-    if (fromItems && fromItems.length > 0) {
-        if (fromItems.length === 1) return fromItems[0]!;
-        return `${fromItems[0]} +${fromItems.length - 1} more`;
-    }
-    return o.listing?.title || `Order ${o.id.slice(0, 8)}…`;
-}
-
 function canMarkPaid(status?: string) {
     return (
         status === 'arranged' ||
@@ -50,7 +40,7 @@ function canMarkPaid(status?: string) {
 }
 
 function canComplete(status?: string) {
-    return status === 'paid' || status === 'arranged' || status === 'buyer_paid';
+    return status === 'paid';
 }
 
 function canCancel(status?: string) {
@@ -79,12 +69,45 @@ function statusTone(status?: string) {
 }
 
 export default function SalesSettingsPage() {
+    const { t } = useTranslations();
     const { user, loading: authLoading } = useAuth();
     const router = useRouter();
     const [orders, setOrders] = useState<Order[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [actionId, setActionId] = useState<string | null>(null);
+
+    const orderTitle = (o: Order): string => {
+        const fromItems = o.items
+            ?.map((i) => i.listing?.title)
+            .filter(Boolean) as string[] | undefined;
+        if (fromItems && fromItems.length > 0) {
+            if (fromItems.length === 1) return fromItems[0]!;
+            return `${fromItems[0]} ${t('orders.more_items', { count: fromItems.length - 1 })}`;
+        }
+        return o.listing?.title || `${t('orders.order_id')}${o.id.slice(0, 8)}…`;
+    };
+
+    const statusLabel = (status?: string) => {
+        switch (status) {
+            case 'paid':
+                return t('orders.status_paid');
+            case 'completed':
+                return t('orders.status_completed');
+            case 'arranged':
+                return t('orders.status_arranged');
+            case 'buyer_paid':
+                return t('orders.status_buyer_paid');
+            case 'reserved':
+                return t('orders.status_reserved');
+            case 'pending':
+                return t('orders.status_pending');
+            case 'cancelled':
+                return t('orders.status_cancelled');
+            default:
+                return status || t('common.unknown');
+        }
+    };
 
     const load = async () => {
         setLoading(true);
@@ -98,7 +121,9 @@ export default function SalesSettingsPage() {
                   []);
             setOrders(rows as Order[]);
         } catch (e) {
-            setError(e instanceof Error ? e.message : 'Failed to load sales');
+            setError(
+                e instanceof Error ? e.message : t('sales.load_failed'),
+            );
         } finally {
             setLoading(false);
         }
@@ -124,7 +149,9 @@ export default function SalesSettingsPage() {
             });
             await load();
         } catch (e) {
-            alert(e instanceof Error ? e.message : 'Failed');
+            alert(
+                e instanceof Error ? e.message : t('sales.action_failed'),
+            );
         } finally {
             setActionId(null);
         }
@@ -132,22 +159,22 @@ export default function SalesSettingsPage() {
 
     return (
         <div className="mx-auto max-w-lg">
-            <BackLink href="/settings" label="Settings" />
+            <BackLink href="/settings" label={t('settings.title')} />
             <PageHeader
                 as="h1"
-                title="My sales"
-                description="Confirm payments and complete sold orders"
+                title={t('sales.page_title')}
+                description={t('sales.page_description')}
             />
             {loading || authLoading ? (
-                <PageLoading label="Loading sales…" />
+                <PageLoading label={t('sales.loading')} />
             ) : error ? (
                 <PageError message={error} onRetry={() => void load()} />
             ) : orders.length === 0 ? (
                 <EmptyState
                     type="generic"
-                    title="No sales yet"
-                    description="When someone buys from your listings, orders will show up here."
-                    actionLabel="Browse listings"
+                    title={t('sales.no_sales')}
+                    description={t('sales.no_sales_description')}
+                    actionLabel={t('orders.browse_listings')}
                     actionHref="/"
                 />
             ) : (
@@ -177,11 +204,11 @@ export default function SalesSettingsPage() {
                                 </div>
                                 <span
                                     className={cn(
-                                        'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize',
+                                        'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold',
                                         statusTone(o.status),
                                     )}
                                 >
-                                    {o.status || 'unknown'}
+                                    {statusLabel(o.status)}
                                 </span>
                             </div>
                             <div className="mt-3 flex flex-wrap gap-2">
@@ -195,8 +222,8 @@ export default function SalesSettingsPage() {
                                         }
                                     >
                                         {actionId === `${o.id}:mark-paid`
-                                            ? 'Updating…'
-                                            : 'Mark paid'}
+                                            ? t('sales.updating')
+                                            : t('sales.mark_paid')}
                                     </Button>
                                 ) : null}
                                 {canComplete(o.status) ? (
@@ -209,8 +236,8 @@ export default function SalesSettingsPage() {
                                         }
                                     >
                                         {actionId === `${o.id}:complete`
-                                            ? 'Updating…'
-                                            : 'Complete'}
+                                            ? t('sales.updating')
+                                            : t('sales.complete')}
                                     </Button>
                                 ) : null}
                                 {canCancel(o.status) ? (
@@ -223,8 +250,8 @@ export default function SalesSettingsPage() {
                                         }
                                     >
                                         {actionId === `${o.id}:cancel`
-                                            ? 'Cancelling…'
-                                            : 'Cancel'}
+                                            ? t('sales.cancelling')
+                                            : t('common.cancel')}
                                     </Button>
                                 ) : null}
                             </div>

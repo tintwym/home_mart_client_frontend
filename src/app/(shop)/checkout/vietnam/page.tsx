@@ -11,14 +11,18 @@ import { BackLink, PageHeader, PageLoading } from '@/components/page-kit';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useTranslations } from '@/hooks/use-translations';
 
-/** Matches backend VN C2C list; meetup + vnqr emphasized first. */
-const VN_METHODS = [
-    { value: 'meetup', label: 'Meetup' },
-    { value: 'vnqr', label: 'VNQR' },
-    { value: 'momo', label: 'MoMo' },
-    { value: 'zalopay', label: 'ZaloPay' },
-    { value: 'bank', label: 'Bank transfer' },
+/** Matches backend ShopConfig.VIETNAM_PAYMENT_METHODS + meetup. */
+const VN_METHOD_VALUES = [
+    'meetup',
+    'vnqr',
+    'momo',
+    'zalopay',
+    'shopeepay',
+    'atm_card',
+    'bank',
+    'vietqr',
 ] as const;
 
 export default function VietnamCheckoutPage() {
@@ -30,6 +34,7 @@ export default function VietnamCheckoutPage() {
 }
 
 function VietnamCheckoutInner() {
+    const { t } = useTranslations();
     const { user, loading: authLoading } = useAuth();
     const { refresh } = useBootstrap();
     const router = useRouter();
@@ -42,6 +47,8 @@ function VietnamCheckoutInner() {
     const [done, setDone] = useState(false);
     const [buyerPaidBusy, setBuyerPaidBusy] = useState(false);
     const [buyerPaidDone, setBuyerPaidDone] = useState(false);
+
+    const methodLabel = (value: string) => t(`checkout.vn_method_${value}`);
 
     useEffect(() => {
         if (!authLoading && !user) {
@@ -56,13 +63,13 @@ function VietnamCheckoutInner() {
     if (!orderId) {
         return (
             <div className="mx-auto max-w-md">
-                <BackLink href="/cart" label="Cart" />
-                <PageHeader title="Vietnam payment" />
+                <BackLink href="/cart" label={t('cart.title')} />
+                <PageHeader title={t('checkout.vn_title')} />
                 <p className="text-sm text-destructive">
-                    Missing order. Start checkout from your cart.
+                    {t('checkout.missing_order')}
                 </p>
                 <Button className="mt-4" asChild>
-                    <a href="/cart">Back to cart</a>
+                    <a href="/cart">{t('checkout.back_to_cart')}</a>
                 </Button>
             </div>
         );
@@ -82,7 +89,9 @@ function VietnamCheckoutInner() {
             await refresh();
         } catch (err) {
             setError(
-                err instanceof Error ? err.message : 'Could not mark as paid',
+                err instanceof Error
+                    ? err.message
+                    : t('checkout.mark_paid_failed'),
             );
         } finally {
             setBuyerPaidBusy(false);
@@ -92,21 +101,13 @@ function VietnamCheckoutInner() {
     if (done) {
         return (
             <div className="mx-auto max-w-md">
-                <BackLink href="/cart" label="Cart" />
+                <BackLink href="/cart" label={t('cart.title')} />
                 <PageHeader
-                    title="Vietnam payment"
-                    description="Your arrangement was submitted."
+                    title={t('checkout.vn_title')}
+                    description={t('checkout.vn_submitted')}
                 />
                 <p className="text-sm text-foreground/85">
-                    Seller must confirm payment before the order is marked paid.
-                    Track status in{' '}
-                    <Link
-                        href="/settings/orders"
-                        className="font-medium text-primary underline-offset-2 hover:underline"
-                    >
-                        Purchases
-                    </Link>
-                    .
+                    {t('checkout.vn_seller_confirm')}
                 </p>
                 {error ? (
                     <p className="mt-3 text-sm text-destructive">{error}</p>
@@ -118,15 +119,19 @@ function VietnamCheckoutInner() {
                             disabled={buyerPaidBusy}
                             onClick={() => void markBuyerPaid()}
                         >
-                            {buyerPaidBusy ? 'Updating…' : "I've paid"}
+                            {buyerPaidBusy
+                                ? t('common.updating')
+                                : t('orders.ive_paid')}
                         </Button>
                     ) : (
                         <p className="text-sm text-primary">
-                            Marked as paid. Waiting for seller confirmation.
+                            {t('checkout.vn_waiting_seller')}
                         </p>
                     )}
                     <Button variant="outline" asChild>
-                        <Link href="/settings/orders">View purchases</Link>
+                        <Link href="/settings/orders">
+                            {t('checkout.view_purchases')}
+                        </Link>
                     </Button>
                 </div>
             </div>
@@ -135,10 +140,10 @@ function VietnamCheckoutInner() {
 
     return (
         <div className="mx-auto max-w-md">
-            <BackLink href="/cart" label="Cart" />
+            <BackLink href="/cart" label={t('cart.title')} />
             <PageHeader
-                title="Vietnam payment"
-                description="Meetup or local payment — seller confirms when paid."
+                title={t('checkout.vn_title')}
+                description={t('checkout.vn_description')}
             />
             <form
                 className="space-y-4"
@@ -160,7 +165,7 @@ function VietnamCheckoutInner() {
                         setError(
                             err instanceof Error
                                 ? err.message
-                                : 'Payment failed',
+                                : t('checkout.payment_failed'),
                         );
                     } finally {
                         setBusy(false);
@@ -168,27 +173,29 @@ function VietnamCheckoutInner() {
                 }}
             >
                 <div className="space-y-2">
-                    <Label htmlFor="method">Method</Label>
+                    <Label htmlFor="method">{t('checkout.method')}</Label>
                     <select
                         id="method"
                         className="border-input bg-background flex h-10 w-full rounded-md border px-3 text-sm"
                         value={method}
                         onChange={(e) => setMethod(e.target.value)}
                     >
-                        {VN_METHODS.map((m) => (
-                            <option key={m.value} value={m.value}>
-                                {m.label}
+                        {VN_METHOD_VALUES.map((value) => (
+                            <option key={value} value={value}>
+                                {methodLabel(value)}
                             </option>
                         ))}
                     </select>
                     <p className="text-xs text-muted-foreground">
-                        Prefer meetup or VNQR for peer-to-peer deals.
+                        {t('checkout.vn_prefer_hint')}
                     </p>
                 </div>
 
                 {!isMeetup ? (
                     <div className="space-y-2">
-                        <Label htmlFor="identifier">Transaction reference</Label>
+                        <Label htmlFor="identifier">
+                            {t('checkout.transaction_reference')}
+                        </Label>
                         <Input
                             id="identifier"
                             value={identifier}
@@ -218,18 +225,22 @@ function VietnamCheckoutInner() {
                                 setError(
                                     err instanceof Error
                                         ? err.message
-                                        : 'Failed',
+                                        : t('checkout.failed'),
                                 );
                             } finally {
                                 setBusy(false);
                             }
                         }}
                     >
-                        {busy ? 'Arranging…' : 'Arrange meetup'}
+                        {busy
+                            ? t('checkout.arranging')
+                            : t('checkout.arrange_meetup')}
                     </Button>
                 ) : (
                     <Button type="submit" disabled={busy} className="w-full">
-                        {busy ? 'Submitting…' : 'Submit payment'}
+                        {busy
+                            ? t('common.submitting')
+                            : t('common.submit')}
                     </Button>
                 )}
             </form>
