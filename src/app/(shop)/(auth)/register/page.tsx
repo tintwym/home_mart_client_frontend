@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { isFirebaseConfigured } from '@/lib/firebase';
 import { useFieldValidation } from '@/hooks/use-field-validation';
+import { useTranslations } from '@/hooks/use-translations';
 import {
     validateEmail,
     validateName,
@@ -20,6 +21,7 @@ import {
 import { cn } from '@/lib/utils';
 
 export default function RegisterPage() {
+    const { t } = useTranslations();
     const { register } = useAuth();
     const router = useRouter();
     const [error, setError] = useState<string | null>(null);
@@ -56,16 +58,16 @@ export default function RegisterPage() {
 
     return (
         <AuthPanel
-            title="Create your account"
-            description="Join Home Mart to list items and checkout securely"
+            title={t('register.title')}
+            description={t('register.description')}
             footer={
                 <>
-                    Already have an account?{' '}
+                    {t('register.have_account')}{' '}
                     <Link
                         href="/login"
                         className="font-semibold text-primary underline-offset-4 hover:underline"
                     >
-                        Sign in
+                        {t('register.sign_in')}
                     </Link>
                 </>
             }
@@ -94,7 +96,7 @@ export default function RegisterPage() {
                         setError(
                             err instanceof Error
                                 ? err.message
-                                : 'Registration failed',
+                                : t('register.failed'),
                         );
                     } finally {
                         setBusy(false);
@@ -103,9 +105,9 @@ export default function RegisterPage() {
             >
                 <ValidatedField
                     id="name"
-                    label="Full name"
+                    label={t('register.full_name')}
                     autoComplete="name"
-                    placeholder="Your name"
+                    placeholder={t('register.name_placeholder')}
                     value={values.name}
                     onChange={(value) => setValue('name', value)}
                     onBlur={() => blurField('name')}
@@ -114,10 +116,10 @@ export default function RegisterPage() {
                 />
                 <ValidatedField
                     id="email"
-                    label="Email"
+                    label={t('register.email')}
                     type="email"
                     autoComplete="email"
-                    placeholder="you@example.com"
+                    placeholder={t('register.email_placeholder')}
                     value={values.email}
                     onChange={(value) => setValue('email', value)}
                     onBlur={() => blurField('email')}
@@ -125,19 +127,19 @@ export default function RegisterPage() {
                     disabled={formDisabled}
                 />
                 <div className="space-y-2">
-                    <Label>Seller type</Label>
+                    <Label>{t('register.seller_type')}</Label>
                     <div className="grid grid-cols-2 gap-2">
                         {(
                             [
                                 {
                                     value: 'individual' as const,
-                                    label: 'Individual',
-                                    hint: 'Personal selling',
+                                    label: t('register.individual'),
+                                    hint: t('register.individual_hint'),
                                 },
                                 {
                                     value: 'business' as const,
-                                    label: 'Business',
-                                    hint: 'Store / company',
+                                    label: t('register.business'),
+                                    hint: t('register.business_hint'),
                                 },
                             ] as const
                         ).map((option) => {
@@ -170,10 +172,10 @@ export default function RegisterPage() {
                 </div>
                 <ValidatedField
                     id="password"
-                    label="Password"
+                    label={t('register.password')}
                     type="password"
                     autoComplete="new-password"
-                    placeholder="At least 8 characters"
+                    placeholder={t('register.password_placeholder')}
                     value={values.password}
                     onChange={(value) => setValue('password', value)}
                     onBlur={() => blurField('password')}
@@ -182,10 +184,10 @@ export default function RegisterPage() {
                 />
                 <ValidatedField
                     id="confirm"
-                    label="Confirm password"
+                    label={t('register.confirm_password')}
                     type="password"
                     autoComplete="new-password"
-                    placeholder="Repeat your password"
+                    placeholder={t('register.confirm_placeholder')}
                     value={values.passwordConfirmation}
                     onChange={(value) =>
                         setValue('passwordConfirmation', value)
@@ -205,22 +207,20 @@ export default function RegisterPage() {
                 ) : null}
 
                 <Button type="submit" className="h-11 w-full" disabled={formDisabled}>
-                    {busy ? 'Creating account…' : 'Create account'}
+                    {busy ? t('register.creating') : t('register.submit')}
                 </Button>
 
                 <p className="text-center text-xs leading-relaxed text-muted-foreground">
-                    By continuing, you agree to our marketplace terms and
-                    privacy policy.
+                    {t('register.terms')}
                 </p>
             </form>
 
             {socialAvailable ? (
                 <>
-                    <AuthDivider label="or" />
+                    <AuthDivider label={t('register.or')} />
                     <SocialAuthButtons
-                        variant="icons"
                         disabled={formDisabled}
-                        onError={setError}
+                        onError={(message) => setError(message)}
                     />
                 </>
             ) : null}

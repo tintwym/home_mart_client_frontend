@@ -195,14 +195,16 @@ export function MyanmarCheckoutView({ orderId }: MyanmarCheckoutViewProps) {
                     {t('checkout.secure_checkout')}
                 </h1>
                 <p className="mt-2 text-sm text-muted-foreground">
-                    Payment submitted. We will confirm shortly.
+                    {t('checkout.payment_submitted')}
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-2">
                     <Button asChild>
-                        <Link href="/settings/orders">View orders</Link>
+                        <Link href="/settings/orders">
+                            {t('checkout.view_orders')}
+                        </Link>
                     </Button>
                     <Button variant="outline" asChild>
-                        <Link href="/">Continue shopping</Link>
+                        <Link href="/">{t('checkout.continue_shopping')}</Link>
                     </Button>
                 </div>
             </div>

@@ -9,9 +9,11 @@ import { BackLink, PageHeader, PageLoading } from '@/components/page-kit';
 import { ValidatedField } from '@/components/validated-field';
 import { Button } from '@/components/ui/button';
 import { useFieldValidation } from '@/hooks/use-field-validation';
+import { useTranslations } from '@/hooks/use-translations';
 import { validateName, validatePhone } from '@/lib/form-validation';
 
 export default function ProfileSettingsPage() {
+    const { t } = useTranslations();
     const { user, loading, refresh } = useAuth();
     const router = useRouter();
     const [saving, setSaving] = useState(false);
@@ -45,13 +47,13 @@ export default function ProfileSettingsPage() {
         }
     }, [loading, user, router, hydrated, setValues]);
 
-    if (loading) return <PageLoading label="Loading profile…" />;
-    if (!user) return <PageLoading label="Redirecting…" />;
+    if (loading) return <PageLoading label={t('profile.loading')} />;
+    if (!user) return <PageLoading label={t('profile.redirecting')} />;
 
     return (
         <div className="mx-auto max-w-lg">
-            <BackLink href="/settings" label="Settings" />
-            <PageHeader title="Profile" />
+            <BackLink href="/settings" label={t('settings.title')} />
+            <PageHeader title={t('profile.title')} />
             <form
                 className="space-y-4"
                 noValidate
@@ -76,10 +78,12 @@ export default function ProfileSettingsPage() {
                             },
                         });
                         await refresh();
-                        setMessage('Profile updated');
+                        setMessage(t('profile.updated'));
                     } catch (err) {
                         setError(
-                            err instanceof Error ? err.message : 'Update failed',
+                            err instanceof Error
+                                ? err.message
+                                : t('profile.update_failed'),
                         );
                     } finally {
                         setSaving(false);
@@ -88,7 +92,7 @@ export default function ProfileSettingsPage() {
             >
                 <ValidatedField
                     id="name"
-                    label="Name"
+                    label={t('profile.name_label')}
                     autoComplete="name"
                     value={values.name}
                     onChange={(value) => setValue('name', value)}
@@ -98,7 +102,7 @@ export default function ProfileSettingsPage() {
                 />
                 <ValidatedField
                     id="email"
-                    label="Email"
+                    label={t('profile.email')}
                     value={user.email}
                     onChange={() => undefined}
                     disabled
@@ -106,9 +110,9 @@ export default function ProfileSettingsPage() {
                 {isBusiness ? (
                     <ValidatedField
                         id="store_name"
-                        label="Store name"
+                        label={t('profile.store_name')}
                         autoComplete="organization"
-                        placeholder="Your store or business name"
+                        placeholder={t('profile.store_placeholder')}
                         value={values.storeName}
                         onChange={(value) => setValue('storeName', value)}
                         onBlur={() => blurField('storeName')}
@@ -118,10 +122,10 @@ export default function ProfileSettingsPage() {
                 ) : null}
                 <ValidatedField
                     id="phone"
-                    label="Phone"
+                    label={t('profile.phone')}
                     type="tel"
                     autoComplete="tel"
-                    placeholder="Optional"
+                    placeholder={t('profile.phone_optional')}
                     value={values.phone}
                     onChange={(value) => setValue('phone', value)}
                     onBlur={() => blurField('phone')}
@@ -130,9 +134,9 @@ export default function ProfileSettingsPage() {
                 />
                 <ValidatedField
                     id="address"
-                    label="Address"
+                    label={t('profile.address')}
                     autoComplete="street-address"
-                    placeholder="Optional"
+                    placeholder={t('profile.address_optional')}
                     value={values.address}
                     onChange={(value) => setValue('address', value)}
                     onBlur={() => blurField('address')}
@@ -148,7 +152,7 @@ export default function ProfileSettingsPage() {
                     <p className="text-sm text-primary">{message}</p>
                 ) : null}
                 <Button type="submit" disabled={saving}>
-                    {saving ? 'Saving…' : 'Save'}
+                    {saving ? t('common.saving') : t('common.save')}
                 </Button>
             </form>
         </div>

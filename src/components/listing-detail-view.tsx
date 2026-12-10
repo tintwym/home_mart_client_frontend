@@ -166,15 +166,17 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
             await refresh();
             window.dispatchEvent(new CustomEvent('open-cart-drawer'));
             toast({
-                title: 'Added to cart',
-                description: `"${listing.title}" is ready for checkout.`,
+                title: t('listing.added_to_cart_title'),
+                description: t('listing.added_to_cart_ready', {
+                    title: listing.title,
+                }),
                 variant: 'success',
             });
         } catch (e) {
             toast({
-                title: 'Could not add to cart',
+                title: t('listing.could_not_add_cart'),
                 description:
-                    e instanceof Error ? e.message : 'Please try again.',
+                    e instanceof Error ? e.message : t('listing.try_again'),
                 variant: 'destructive',
             });
         } finally {
@@ -194,17 +196,19 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
             setFavorited(next);
             await refresh();
             toast({
-                title: next ? 'Saved' : 'Removed from saved',
+                title: next
+                    ? t('listing.saved_toast')
+                    : t('listing.removed_saved'),
                 description: next
-                    ? `"${listing.title}" is in your wishlist.`
-                    : `"${listing.title}" was removed.`,
+                    ? t('listing.saved_body', { title: listing.title })
+                    : t('listing.removed_body', { title: listing.title }),
                 variant: 'success',
             });
         } catch (e) {
             toast({
-                title: 'Could not update favorite',
+                title: t('listing.could_not_favorite'),
                 description:
-                    e instanceof Error ? e.message : 'Please try again.',
+                    e instanceof Error ? e.message : t('listing.try_again'),
                 variant: 'destructive',
             });
         } finally {
@@ -227,9 +231,9 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
             }
         } catch (e) {
             toast({
-                title: 'Could not start chat',
+                title: t('listing.could_not_chat'),
                 description:
-                    e instanceof Error ? e.message : 'Please try again.',
+                    e instanceof Error ? e.message : t('listing.try_again'),
                 variant: 'destructive',
             });
         } finally {
@@ -257,7 +261,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
             await load();
         } catch (e) {
             toast({
-                title: 'Could not submit review',
+                title: t('listing.could_not_review'),
                 description:
                     e instanceof Error ? e.message : 'Please try again.',
                 variant: 'destructive',
@@ -282,7 +286,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
             }}
             className={cn(showBuyerActions && 'pb-24 lg:pb-0')}
         >
-            <BackLink href="/" label="Back to home" />
+            <BackLink href="/" label={t('listing.back_home')} />
 
             <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
                 <div className="shop-hero-bleed relative aspect-[4/5] overflow-hidden bg-muted/40 sm:aspect-square sm:rounded-2xl lg:mx-0 lg:!m-0">
@@ -300,7 +304,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                     )}
                     {listing.is_sold ? (
                         <span className="absolute top-3 left-3 rounded-lg bg-destructive px-2.5 py-1 text-xs font-semibold text-white">
-                            Sold
+                            {t('listing.sold')}
                         </span>
                     ) : null}
                     {listing.is_trending ? (
@@ -348,7 +352,9 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                         {listing.views_count != null ? (
                             <span className="inline-flex items-center gap-1">
                                 <Eye className="size-3.5" />
-                                {listing.views_count} views
+                                {t('listing.views_count', {
+                                    count: listing.views_count,
+                                })}
                             </span>
                         ) : null}
                         {(listing.review_count ?? 0) > 0 ? (
@@ -423,7 +429,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                                 </Link>
                             </Button>
                         ) : listing.is_sold ? (
-                            <Button disabled>Sold</Button>
+                            <Button disabled>{t('listing.sold')}</Button>
                         ) : (
                             <>
                                 <Button
@@ -644,7 +650,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                             size="icon"
                             disabled={busy}
                             className="shrink-0"
-                            aria-label="Message seller"
+                            aria-label={t('listing.message_seller')}
                             onClick={() => void messageSeller()}
                         >
                             <MessageCircle className="size-4" />
@@ -655,7 +661,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
             ) : listing.is_sold ? (
                 <div className="fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 border-t border-border/60 bg-card/95 p-3 backdrop-blur-md lg:hidden">
                     <Button disabled className="w-full">
-                        Sold
+                        {t('listing.sold')}
                     </Button>
                 </div>
             ) : null}

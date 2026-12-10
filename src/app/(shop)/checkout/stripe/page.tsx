@@ -11,8 +11,10 @@ import { loginHref } from '@/lib/auth-redirect';
 import { BackLink, PageHeader, PageLoading } from '@/components/page-kit';
 import { ShopTrustStrip } from '@/components/shop-trust-strip';
 import { Button } from '@/components/ui/button';
+import { useTranslations } from '@/hooks/use-translations';
 
 function StripeCheckoutInner() {
+    const { t } = useTranslations();
     const { user, loading: authLoading } = useAuth();
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -46,7 +48,7 @@ function StripeCheckoutInner() {
 
     const start = async () => {
         if (!orderId) {
-            setError('Missing order. Start checkout from your cart.');
+            setError(t('checkout.missing_order'));
             return;
         }
         setBusy(true);
@@ -55,7 +57,9 @@ function StripeCheckoutInner() {
             const url = await startStripeCheckout(orderId);
             window.location.href = url;
         } catch (e) {
-            setError(e instanceof Error ? e.message : 'Checkout failed');
+            setError(
+                e instanceof Error ? e.message : t('checkout.failed'),
+            );
         } finally {
             setBusy(false);
         }
@@ -63,12 +67,21 @@ function StripeCheckoutInner() {
 
     if (authLoading || loading) return <PageLoading />;
 
+    const cartItemsHint =
+        orderId && itemCount > 0
+            ? itemCount === 1
+                ? t('checkout.stripe_items_in_cart', { count: itemCount })
+                : t('checkout.stripe_items_in_cart_plural', {
+                      count: itemCount,
+                  })
+            : null;
+
     return (
         <div className="mx-auto max-w-md">
-            <BackLink href="/cart" label="Cart" />
+            <BackLink href="/cart" label={t('cart.title')} />
             <PageHeader
-                title="Pay securely"
-                description="Complete your purchase with Stripe — cards accepted worldwide."
+                title={t('checkout.stripe_title')}
+                description={t('checkout.stripe_description')}
             />
 
             <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs">
@@ -77,14 +90,14 @@ function StripeCheckoutInner() {
                         <CreditCard className="size-5" aria-hidden />
                     </span>
                     <div className="min-w-0">
-                        <p className="text-sm font-semibold">Order ready</p>
+                        <p className="text-sm font-semibold">
+                            {t('checkout.stripe_order_ready')}
+                        </p>
                         <p className="mt-1 text-sm text-muted-foreground">
                             {orderId
-                                ? `Order ${orderId.slice(0, 8)}…`
-                                : 'No order yet — start from your cart.'}
-                            {orderId && itemCount > 0
-                                ? ` · ${itemCount} item${itemCount === 1 ? '' : 's'} still in cart`
-                                : null}
+                                ? `${t('orders.order_id')}${orderId.slice(0, 8)}…`
+                                : t('checkout.stripe_no_order')}
+                            {cartItemsHint ? ` ${cartItemsHint}` : null}
                         </p>
                     </div>
                 </div>
@@ -102,12 +115,14 @@ function StripeCheckoutInner() {
                     onClick={() => void start()}
                 >
                     <Lock className="size-4" aria-hidden />
-                    {busy ? 'Redirecting to Stripe…' : 'Continue to Stripe'}
+                    {busy
+                        ? t('checkout.stripe_redirecting')
+                        : t('checkout.stripe_continue')}
                 </Button>
 
                 <ShopTrustStrip
                     className="mt-4"
-                    message="Encrypted payment · You’ll return here after paying"
+                    message={t('checkout.stripe_trust')}
                 />
 
                 {!orderId ? (
@@ -116,9 +131,9 @@ function StripeCheckoutInner() {
                             href="/cart"
                             className="font-medium text-primary underline-offset-2 hover:underline"
                         >
-                            Back to cart
+                            {t('checkout.back_to_cart')}
                         </Link>{' '}
-                        to create an order first.
+                        {t('checkout.stripe_create_first')}
                     </p>
                 ) : null}
             </div>
