@@ -14,7 +14,10 @@ import {
     type BootstrapData,
 } from '@/lib/api';
 import { getLocaleCatalog } from '@/lib/locale-catalog';
-import { maybeAutoDetectShopRegion } from '@/lib/geo-region';
+import {
+    ensureTimezoneCookie,
+    maybeAutoDetectShopRegion,
+} from '@/lib/geo-region';
 import {
     readShopPrefs,
     saveShopCurrency,
@@ -125,8 +128,9 @@ export function BootstrapProvider({ children }: { children: ReactNode }) {
             setLoading(true);
             setError(null);
             try {
-                // Allow Location → live region (unless user manually picked).
-                // Always re-detect when not manual so MM default can become VN.
+                // Timezone cookie first — Vercel proxy IPs look like US without it.
+                ensureTimezoneCookie();
+                // Allow Location / TZ → live region (unless user manually picked country).
                 if (!params?.region) {
                     await maybeAutoDetectShopRegion();
                 }

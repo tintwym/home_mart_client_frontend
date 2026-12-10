@@ -6,7 +6,8 @@ import type { SharedCurrency, SharedData } from '@/types';
 import { useTranslations } from '@/hooks/use-translations';
 import { useCurrency } from '@/hooks/use-currency';
 import {
-    markShopPrefsManual,
+    markLocaleManual,
+    markRegionManual,
     saveShopCurrency,
     saveShopLocale,
     saveShopRegion,
@@ -63,7 +64,8 @@ export function LocalizationProvider({
     }, [locale]);
 
     const setLocale = (code: string) => {
-        markShopPrefsManual();
+        // Language-only pick must NOT freeze GPS region detection.
+        markLocaleManual();
         saveShopLocale(code);
         void refresh({ locale: code });
     };
@@ -73,7 +75,7 @@ export function LocalizationProvider({
         const region = code.toUpperCase();
         const locale = localeHint || localeForRegion(region);
         const currency = currencyForRegion(region);
-        markShopPrefsManual();
+        markRegionManual();
         saveShopRegion(region);
         saveShopLocale(locale);
         saveShopCurrency(currency);
