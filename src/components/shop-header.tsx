@@ -5,7 +5,7 @@ import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { SiteSearchBar } from '@/components/site-search-bar';
-import { RegionSwitcher } from '@/components/region-switcher';
+import { LocationIndicator } from '@/components/location-indicator';
 import { CurrencySwitcher } from '@/components/currency-switcher';
 import { NotificationDropdown } from '@/components/notification-dropdown';
 import { LogoutConfirmDialog } from '@/components/logout-confirm-dialog';
@@ -69,12 +69,12 @@ function ShopHeaderInner() {
 
                     <nav className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
                         <div className="flex items-center gap-0.5 lg:hidden">
-                            <RegionSwitcher />
+                            <LocationIndicator />
                             <CurrencySwitcher compact />
                         </div>
 
                         <div className="hidden items-center gap-1 lg:flex">
-                            <RegionSwitcher />
+                            <LocationIndicator />
                             <CurrencySwitcher />
                             {user ? <NotificationDropdown /> : null}
                             <Button

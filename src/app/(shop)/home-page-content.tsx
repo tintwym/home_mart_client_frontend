@@ -22,6 +22,7 @@ import {
     Sparkles,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import { useTranslations } from '@/hooks/use-translations';
 
 const HERO_IMAGE =
     'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2000&q=80';
@@ -60,6 +61,7 @@ function ListingGrid({
 
 export function HomePageContent() {
     const shared = useSharedProps();
+    const { t } = useTranslations();
     const searchParams = useSearchParams();
     const searchQuery = searchParams.get('q')?.trim() ?? '';
     const [listings, setListings] = useState<ListingCardListing[]>([]);
@@ -144,7 +146,7 @@ export function HomePageContent() {
                                 }}
                                 className="mt-3 max-w-md text-xl font-medium leading-snug text-white/95 sm:text-2xl"
                             >
-                                Local finds for every room
+                                {t('home.tagline')}
                             </motion.h1>
                             <motion.p
                                 initial={reduceMotion ? false : { opacity: 0, y: 12 }}
@@ -156,8 +158,7 @@ export function HomePageContent() {
                                 }}
                                 className="mt-2 max-w-sm text-sm leading-relaxed text-white/75 sm:text-base"
                             >
-                                Browse nearby listings, message sellers, and check
-                                out securely.
+                                {t('home.subtitle')}
                             </motion.p>
                             <motion.div
                                 initial={reduceMotion ? false : { opacity: 0, y: 10 }}
@@ -175,7 +176,7 @@ export function HomePageContent() {
                                     className="w-full bg-[var(--color-gold)] text-primary shadow-md hover:bg-[var(--color-gold)]/90 sm:w-auto"
                                 >
                                     <Link href="#listings">
-                                        Browse listings
+                                        {t('home.browse_listings')}
                                         <ArrowRight className="ml-1.5 size-4" />
                                     </Link>
                                 </Button>
@@ -187,7 +188,7 @@ export function HomePageContent() {
                                 >
                                     <Link href="/listings/create">
                                         <Plus className="mr-1.5 size-4" />
-                                        Sell something
+                                        {t('home.sell_something')}
                                     </Link>
                                 </Button>
                             </motion.div>
@@ -205,11 +206,11 @@ export function HomePageContent() {
                                 aria-hidden
                             />
                             <h2 className="text-sm font-semibold tracking-wide text-foreground">
-                                Browse categories
+                                {t('home.browse_categories')}
                             </h2>
                         </div>
                         <p className="hidden text-xs text-muted-foreground sm:block">
-                            Swipe to explore
+                            {t('home.swipe_explore')}
                         </p>
                     </div>
                     <div className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible">
@@ -234,18 +235,18 @@ export function HomePageContent() {
                     {[
                         {
                             icon: Sparkles,
-                            title: 'Local finds',
-                            body: 'Browse what’s near you',
+                            title: t('home.trust_local_title'),
+                            body: t('home.trust_local_body'),
                         },
                         {
                             icon: MessageCircle,
-                            title: 'Chat sellers',
-                            body: 'Ask before you buy',
+                            title: t('home.trust_chat_title'),
+                            body: t('home.trust_chat_body'),
                         },
                         {
                             icon: ShieldCheck,
-                            title: 'Secure checkout',
-                            body: 'Pay with confidence',
+                            title: t('home.trust_secure_title'),
+                            body: t('home.trust_secure_body'),
                         },
                     ].map(({ icon: Icon, title, body }) => (
                         <div
@@ -272,11 +273,19 @@ export function HomePageContent() {
                 {searchQuery ? (
                     <PageHeader
                         as="h2"
-                        title={`Results for “${searchQuery}”`}
-                        description={`${listings.length} ${listings.length === 1 ? 'match' : 'matches'} found`}
+                        title={t('home.results_for', { query: searchQuery })}
+                        description={
+                            listings.length === 1
+                                ? t('home.match_found', {
+                                      count: listings.length,
+                                  })
+                                : t('home.matches_found', {
+                                      count: listings.length,
+                                  })
+                        }
                         action={
                             <Button variant="outline" size="sm" asChild>
-                                <Link href="/">Clear search</Link>
+                                <Link href="/">{t('home.clear_search')}</Link>
                             </Button>
                         }
                     />
@@ -294,16 +303,18 @@ export function HomePageContent() {
                         type="listings"
                         title={
                             searchQuery
-                                ? 'No matches found'
-                                : 'No listings yet'
+                                ? t('home.no_matches')
+                                : t('home.no_listings')
                         }
                         description={
                             searchQuery
-                                ? 'Try a shorter phrase, or browse a category instead.'
-                                : 'Be the first to list an item in your area.'
+                                ? t('home.no_matches_desc')
+                                : t('home.no_listings_desc')
                         }
                         actionLabel={
-                            searchQuery ? 'Clear search' : 'Start selling'
+                            searchQuery
+                                ? t('home.clear_search')
+                                : t('home.start_selling')
                         }
                         actionHref={searchQuery ? '/' : '/listings/create'}
                     />
@@ -315,8 +326,8 @@ export function HomePageContent() {
                             <div>
                                 <PageHeader
                                     as="h2"
-                                    title="Just listed"
-                                    description="Fresh picks from sellers near you"
+                                    title={t('home.just_listed')}
+                                    description={t('home.just_listed_desc')}
                                 />
                                 <ListingGrid
                                     items={justListed}
@@ -328,8 +339,8 @@ export function HomePageContent() {
                             <div>
                                 <PageHeader
                                     as="h2"
-                                    title="More to explore"
-                                    description="Keep browsing the marketplace"
+                                    title={t('home.more_explore')}
+                                    description={t('home.more_explore_desc')}
                                 />
                                 <ListingGrid
                                     items={moreListings}

@@ -395,7 +395,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                                     <ShoppingCart className="mr-1.5 size-4" />
                                     {user
                                         ? t('listing.add_to_cart')
-                                        : 'Sign in to buy'}
+                                        : t('listing.sign_in_to_buy')}
                                 </Button>
                                 <Button
                                     variant="outline"
@@ -412,7 +412,9 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                                             favorited && 'fill-current',
                                         )}
                                     />
-                                    {favorited ? 'Saved' : 'Favorite'}
+                                    {favorited
+                                        ? t('listing.saved')
+                                        : t('listing.favorite')}
                                 </Button>
                                 <Button
                                     variant="secondary"
@@ -420,7 +422,7 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                                     onClick={() => void messageSeller()}
                                 >
                                     <MessageCircle className="mr-1.5 size-4" />
-                                    Message seller
+                                    {t('listing.message_seller')}
                                 </Button>
                             </>
                         )}
@@ -436,9 +438,9 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                                 href={loginToListing}
                                 className="font-medium text-primary underline-offset-2 hover:underline"
                             >
-                                Sign in
+                                {t('nav.log_in')}
                             </Link>{' '}
-                            to buy, save, or message the seller.
+                            {t('listing.sign_in_buyer_hint')}
                         </p>
                     ) : null}
                 </div>
@@ -511,7 +513,9 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                             onClick={() => void addToCart()}
                         >
                             <ShoppingCart className="mr-1.5 size-4" />
-                            {user ? t('listing.add_to_cart') : 'Sign in to buy'}
+                            {user
+                                ? t('listing.add_to_cart')
+                                : t('listing.sign_in_to_buy')}
                         </Button>
                         <Button
                             variant="outline"
@@ -521,7 +525,11 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
                                 'shrink-0',
                                 favorited && 'border-primary text-primary',
                             )}
-                            aria-label={favorited ? 'Saved' : 'Favorite'}
+                            aria-label={
+                                favorited
+                                    ? t('listing.saved')
+                                    : t('listing.favorite')
+                            }
                             onClick={() => void toggleFavorite()}
                         >
                             <Heart

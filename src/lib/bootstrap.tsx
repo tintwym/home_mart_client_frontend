@@ -14,7 +14,13 @@ import {
     type BootstrapData,
 } from '@/lib/api';
 import { getLocaleCatalog } from '@/lib/locale-catalog';
-import { readShopPrefs } from '@/lib/shop-prefs';
+import { maybeAutoDetectShopRegion } from '@/lib/geo-region';
+import {
+    readShopPrefs,
+    saveShopCurrency,
+    saveShopLocale,
+    saveShopRegion,
+} from '@/lib/shop-prefs';
 import type { SharedData } from '@/types';
 import { useAuthOptional } from '@/lib/auth';
 
@@ -119,6 +125,10 @@ export function BootstrapProvider({ children }: { children: ReactNode }) {
             setLoading(true);
             setError(null);
             try {
+                // First visit: GPS/IP detect before bootstrap so VN→vi+VND applies.
+                if (!params?.region && !readShopPrefs().region) {
+                    await maybeAutoDetectShopRegion();
+                }
                 const prefs = readShopPrefs();
                 const boot = await getBootstrap({
                     region: params?.region ?? prefs.region,
@@ -126,9 +136,16 @@ export function BootstrapProvider({ children }: { children: ReactNode }) {
                     locale: params?.locale ?? prefs.locale,
                 });
                 setData(boot);
-                if (boot.auth?.user && auth?.setSession && auth.token) {
-                    // keep auth user in sync when bootstrap has fresher user
-                    // without overwriting token
+                // Keep local prefs aligned with what the server resolved.
+                if (boot.region) {
+                    saveShopRegion(boot.region);
+                    if (boot.locale) saveShopLocale(boot.locale);
+                    const currencyCode =
+                        typeof boot.currency === 'string'
+                            ? boot.currency
+                            : (boot.currency as { code?: string } | undefined)
+                                  ?.code;
+                    if (currencyCode) saveShopCurrency(currencyCode);
                 }
             } catch (e) {
                 setError(

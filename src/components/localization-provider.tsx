@@ -10,6 +10,10 @@ import {
     saveShopLocale,
     saveShopRegion,
 } from '@/lib/shop-prefs';
+import {
+    currencyForRegion,
+    localeForRegion,
+} from '@/lib/shop-region';
 
 interface LocalizationContextType {
     locale: string;
@@ -62,9 +66,15 @@ export function LocalizationProvider({
         void refresh({ locale: code });
     };
 
-    const setRegion = (code: string, _localeHint?: string) => {
-        saveShopRegion(code);
-        void refresh({ region: code });
+    /** Region change also applies that region's default language + currency (VN→vi+VND). */
+    const setRegion = (code: string, localeHint?: string) => {
+        const region = code.toUpperCase();
+        const locale = localeHint || localeForRegion(region);
+        const currency = currencyForRegion(region);
+        saveShopRegion(region);
+        saveShopLocale(locale);
+        saveShopCurrency(currency);
+        void refresh({ region, locale, currency });
     };
 
     const value = useMemo(

@@ -223,8 +223,22 @@ export async function getBootstrap(params?: {
     if (params?.currency) q.set('currency', params.currency);
     if (params?.locale) q.set('locale', params.locale);
     const qs = q.toString();
+    const headers = new Headers();
+    if (typeof document !== 'undefined') {
+        const match = document.cookie
+            .split(';')
+            .map((c) => c.trim())
+            .find((c) => c.startsWith('user_gps='));
+        if (match) {
+            headers.set(
+                'X-User-Gps',
+                decodeURIComponent(match.slice('user_gps='.length)),
+            );
+        }
+    }
     return apiFetch<BootstrapData>(`/api/bootstrap${qs ? `?${qs}` : ''}`, {
         auth: true,
+        headers,
     });
 }
 
