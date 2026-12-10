@@ -17,8 +17,8 @@ import { useCart } from '@/hooks/use-cart';
 
 const HIDDEN_PREFIXES = ['/checkout', '/two-factor-challenge'];
 
-const spring = { type: 'spring' as const, stiffness: 420, damping: 32 };
-const softSpring = { type: 'spring' as const, stiffness: 380, damping: 28 };
+const spring = { type: 'spring' as const, stiffness: 280, damping: 28, mass: 0.85 };
+const softSpring = { type: 'spring' as const, stiffness: 240, damping: 26, mass: 0.9 };
 
 function shouldHide(pathname: string | null): boolean {
     if (!pathname) return false;
@@ -171,48 +171,27 @@ function SellFab({
         <Link href="/listings/create" aria-label="Sell an item" aria-current={active ? 'page' : undefined}>
             <motion.span
                 className="relative flex size-[3.35rem] items-center justify-center"
-                whileTap={reduceMotion ? undefined : { scale: 0.9 }}
-                whileHover={reduceMotion ? undefined : { scale: 1.04 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+                whileHover={reduceMotion ? undefined : { scale: 1.03 }}
                 transition={softSpring}
             >
-                {!reduceMotion && active ? (
-                    <motion.span
-                        aria-hidden
-                        className="absolute inset-0 rounded-full bg-primary/20 blur-md"
-                        animate={{ scale: [1, 1.1, 1], opacity: [0.35, 0.5, 0.35] }}
-                        transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                    />
-                ) : null}
-
-                {/* Button body */}
                 <motion.span
                     className={cn(
                         'relative flex size-[3.15rem] items-center justify-center rounded-full',
                         'bg-[var(--color-gold)] text-primary',
                         'shadow-[0_6px_18px_-4px_oklch(0.55_0.1_80_/_0.45)]',
                         'ring-[3px] ring-background',
+                        'transition-shadow duration-300',
+                        active && 'shadow-[0_8px_22px_-4px_oklch(0.55_0.1_80_/_0.55)]',
                     )}
                     animate={
                         reduceMotion
                             ? undefined
-                            : active
-                              ? { scale: 1.02 }
-                              : { scale: 1 }
+                            : { scale: active ? 1.03 : 1 }
                     }
                     transition={softSpring}
                 >
-                    <motion.span
-                        animate={
-                            reduceMotion
-                                ? undefined
-                                : active
-                                  ? { scale: [1, 1.15, 1] }
-                                  : { scale: 1 }
-                        }
-                        transition={{ duration: 0.35 }}
-                    >
-                        <Plus className="size-7" strokeWidth={2.75} />
-                    </motion.span>
+                    <Plus className="size-7" strokeWidth={2.5} />
                 </motion.span>
             </motion.span>
         </Link>
@@ -245,13 +224,13 @@ function TabLink({
         >
             <motion.span
                 className="relative flex size-10 items-center justify-center"
-                whileTap={reduceMotion ? undefined : { scale: 0.88 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.92 }}
                 transition={softSpring}
             >
                 {active ? (
                     <motion.span
                         layoutId="mobile-tab-indicator"
-                        className="absolute inset-0 rounded-2xl bg-primary/12 dark:bg-primary/20"
+                        className="absolute inset-0 rounded-2xl bg-primary/10 dark:bg-primary/18"
                         transition={spring}
                     />
                 ) : null}
@@ -262,8 +241,8 @@ function TabLink({
                         reduceMotion
                             ? undefined
                             : {
-                                  y: active ? -1 : 0,
-                                  scale: active ? 1.08 : 1,
+                                  y: active ? -0.5 : 0,
+                                  scale: active ? 1.05 : 1,
                               }
                     }
                     transition={softSpring}

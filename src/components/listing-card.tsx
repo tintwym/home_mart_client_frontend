@@ -165,15 +165,15 @@ export function ListingCard({ listing }: ListingCardProps) {
     };
 
     return (
-        <article className="group/card relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl bg-transparent transition-transform duration-300 hover:-translate-y-0.5">
-            <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-xl bg-muted/40">
+        <article className="group/card relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl bg-transparent transition-transform duration-300 ease-out will-change-transform hover:-translate-y-1 active:translate-y-0 active:scale-[0.99]">
+            <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-xl bg-muted/40 ring-1 ring-border/40 transition-[box-shadow,ring-color] duration-300 group-hover/card:ring-primary/20 group-hover/card:shadow-[0_12px_28px_-12px_oklch(0.28_0.03_240_/_0.22)]">
                 <Link href={`/listings/${listing.id}`} className="block size-full">
                     {showImage ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                             src={imageSrc!}
                             alt={listing.title}
-                            className="size-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.04]"
+                            className="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.05]"
                             onError={() => setImageError(true)}
                         />
                     ) : (

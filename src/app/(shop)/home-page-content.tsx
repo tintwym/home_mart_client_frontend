@@ -41,12 +41,14 @@ function ListingGrid({
                 <motion.div
                     key={listing.id}
                     className="h-full min-w-0"
-                    initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                    initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                        duration: 0.35,
-                        delay: Math.min(index * 0.035, 0.28),
-                        ease: [0.16, 1, 0.3, 1],
+                        type: 'spring',
+                        stiffness: 260,
+                        damping: 28,
+                        mass: 0.85,
+                        delay: Math.min(index * 0.04, 0.32),
                     }}
                 >
                     <ListingCard listing={listing} />
@@ -123,23 +125,50 @@ export function HomePageContent() {
                     />
 
                     <div className="relative flex min-h-[min(72vw,24rem)] w-full flex-col justify-end px-4 py-10 sm:min-h-[26rem] sm:px-6 sm:py-14 lg:min-h-[28rem] lg:px-8 xl:px-10">
-                        <motion.div
-                            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                            className="max-w-xl"
-                        >
-                            <p className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                        <div className="max-w-xl">
+                            <motion.p
+                                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                                className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl"
+                            >
                                 {appName}
-                            </p>
-                            <h1 className="mt-3 max-w-md text-xl font-medium leading-snug text-white/95 sm:text-2xl">
+                            </motion.p>
+                            <motion.h1
+                                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{
+                                    duration: 0.55,
+                                    delay: 0.08,
+                                    ease: [0.22, 1, 0.36, 1],
+                                }}
+                                className="mt-3 max-w-md text-xl font-medium leading-snug text-white/95 sm:text-2xl"
+                            >
                                 Local finds for every room
-                            </h1>
-                            <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/75 sm:text-base">
+                            </motion.h1>
+                            <motion.p
+                                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{
+                                    duration: 0.5,
+                                    delay: 0.14,
+                                    ease: [0.22, 1, 0.36, 1],
+                                }}
+                                className="mt-2 max-w-sm text-sm leading-relaxed text-white/75 sm:text-base"
+                            >
                                 Browse nearby listings, message sellers, and check
                                 out securely.
-                            </p>
-                            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+                            </motion.p>
+                            <motion.div
+                                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{
+                                    duration: 0.5,
+                                    delay: 0.22,
+                                    ease: [0.22, 1, 0.36, 1],
+                                }}
+                                className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3"
+                            >
                                 <Button
                                     asChild
                                     size="lg"
@@ -161,8 +190,8 @@ export function HomePageContent() {
                                         Sell something
                                     </Link>
                                 </Button>
-                            </div>
-                        </motion.div>
+                            </motion.div>
+                        </div>
                     </div>
                 </section>
             ) : null}

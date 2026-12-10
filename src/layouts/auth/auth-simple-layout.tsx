@@ -75,9 +75,7 @@ export default function AuthSimpleLayout({
                             href={paths.home}
                             className="flex flex-col items-center gap-1.5 font-medium transition-transform hover:scale-105"
                         >
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 dark:bg-primary/20">
-                                <AppLogoIcon className="size-7 fill-current text-primary" />
-                            </div>
+                            <AppLogoIcon className="h-20 w-20 object-contain sm:h-24 sm:w-24" />
                         </Link>
 
                         <div className="space-y-1 text-center">

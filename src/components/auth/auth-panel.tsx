@@ -28,7 +28,7 @@ export function AuthPanel({
     return (
         <div
             className={cn(
-                'relative max-h-[min(90dvh,680px)] overflow-y-auto rounded-2xl border border-border/80 bg-card p-5 shadow-[0_24px_48px_-12px_oklch(0.28_0.03_240_/_0.18)] sm:p-6',
+                'relative max-h-[min(90dvh,680px)] overflow-y-auto rounded-2xl border border-border/80 bg-card/98 p-5 shadow-[0_24px_48px_-12px_oklch(0.28_0.03_240_/_0.18)] backdrop-blur-sm sm:p-6',
                 className,
             )}
         >
@@ -36,7 +36,7 @@ export function AuthPanel({
                 <button
                     type="button"
                     onClick={close}
-                    className="absolute top-3.5 right-3.5 z-20 flex size-8 items-center justify-center rounded-full bg-muted/80 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    className="absolute top-3.5 right-3.5 z-20 flex size-8 items-center justify-center rounded-full bg-muted/80 text-muted-foreground transition-[color,background-color,transform] duration-200 hover:bg-muted hover:text-foreground active:scale-95"
                     aria-label="Close"
                 >
                     <X className="size-4" />
@@ -44,9 +44,7 @@ export function AuthPanel({
             ) : null}
 
             <div className="flex flex-col items-center text-center">
-                <div className="flex size-14 items-center justify-center overflow-hidden rounded-xl bg-secondary/70 p-1.5 ring-1 ring-primary/12">
-                    <AppLogoIcon className="size-11 object-contain" />
-                </div>
+                <AppLogoIcon className="h-20 w-20 object-contain sm:h-24 sm:w-24" />
             </div>
 
             <div className="mt-4 text-center">

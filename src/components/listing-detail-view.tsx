@@ -236,9 +236,14 @@ export function ListingDetailView({ id }: ListingDetailViewProps) {
 
     return (
         <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{
+                type: 'spring',
+                stiffness: 260,
+                damping: 28,
+                mass: 0.9,
+            }}
             className={cn(showBuyerActions && 'pb-24 lg:pb-0')}
         >
             <BackLink href="/" label="Back to home" />

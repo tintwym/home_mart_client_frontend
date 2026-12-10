@@ -246,7 +246,23 @@
     }
 
     .shop-pill {
-        @apply shrink-0 rounded-lg border border-border/70 bg-card/90 px-3.5 py-1.5 text-sm font-medium text-foreground transition-all duration-200 hover:border-primary/35 hover:bg-secondary/70 active:scale-[0.98];
+        @apply shrink-0 rounded-lg border border-border/70 bg-card/90 px-3.5 py-1.5 text-sm font-medium text-foreground transition-[color,background-color,border-color,transform,box-shadow] duration-250 ease-out hover:border-primary/35 hover:bg-secondary/70 hover:shadow-xs active:scale-[0.985];
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .shop-hero-bleed img {
+            animation: hm-hero-drift 18s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+    }
+
+    @keyframes hm-hero-drift {
+        from {
+            transform: scale(1.02) translate3d(0, 0, 0);
+        }
+        to {
+            transform: scale(1.06) translate3d(-1.2%, -0.6%, 0);
+        }
     }
 
     .scrollbar-none {
